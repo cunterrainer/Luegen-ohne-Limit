@@ -137,23 +137,19 @@ export function TimerScreen({
               pulse(12)
               setNamedCount((count) => count + 1)
             }}
-            className="flex min-h-44 flex-1 items-center justify-between gap-3 rounded-[2rem] bg-fg px-6 py-4 text-left text-bg shadow-[0_12px_28px_rgba(32,33,36,0.2)] disabled:opacity-60"
+            className="flex min-h-44 flex-1 flex-col items-center justify-center gap-1 rounded-[2rem] bg-fg px-6 py-4 text-center text-bg shadow-[0_12px_28px_rgba(32,33,36,0.2)] disabled:opacity-60"
           >
-            <span>
-              <span className="block text-base font-semibold tracking-[0.14em] uppercase">Antworten</span>
-              <motion.span
-                key={namedCount}
-                initial={reduce || namedCount === 0 ? false : { scale: 1.4 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.2 }}
-                className="mt-1 block font-display text-7xl leading-none tabular-nums"
-              >
-                {namedCount}
-              </motion.span>
-            </span>
-            <span aria-hidden="true" className="font-display text-6xl leading-none">
-              +1
-            </span>
+            <span className="text-sm font-semibold tracking-[0.2em] uppercase opacity-80">Antworten</span>
+            <motion.span
+              key={namedCount}
+              initial={reduce || namedCount === 0 ? false : { scale: 1.4 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.2 }}
+              className="block font-display text-8xl leading-none tabular-nums"
+            >
+              {namedCount}
+            </motion.span>
+            <span className="text-sm font-semibold opacity-70">Tippen zählt +1</span>
           </motion.button>
           {namedCount > 0 && canCount ? (
             <button
