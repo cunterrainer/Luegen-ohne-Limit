@@ -31,7 +31,6 @@ export function TimerScreen({
   const locked = timer.status === 'running' || timer.status === 'paused'
   const parsed = parseAnswerCount(draft)
   const previewMs = parsed == null ? null : durationForAnswerCount(parsed)
-  const draftReady = parsed != null && parsed === timer.answerCount && timer.durationMs != null
 
   useEffect(() => {
     setDraft(timer.answerCount?.toString() ?? '')
@@ -44,11 +43,10 @@ export function TimerScreen({
   }, [timer.status, timer.deadlineAt])
 
   const remaining = visibleRemaining(timer, now)
-  const hasDuration = previewMs != null || timer.durationMs != null
-  const clock =
-    timer.status === 'idle' && timer.remainingMs == null
-      ? formatClock(previewMs ?? 0)
-      : formatClock(remaining)
+  const draftInvalid = draft.trim() !== '' && parsed == null
+  const draftReady = parsed != null && parsed === timer.answerCount && timer.durationMs != null
+  const showLiveClock = timer.status === 'running' || timer.status === 'paused' || timer.status === 'finished'
+  const clock = showLiveClock || draftReady ? formatClock(showLiveClock ? remaining : (timer.remainingMs ?? previewMs ?? 0)) : null
 
   function onDraft(value: string) {
     setDraft(value)
@@ -84,20 +82,19 @@ export function TimerScreen({
         />
       </label>
       <p className="mt-2 text-sm leading-relaxed text-muted">1 bis 14 Antworten: 60 Sekunden. Ab 15 Antworten: 120 Sekunden.</p>
-      {draft.trim() !== '' && parsed == null ? (
+      {draftInvalid ? (
         <p className="mt-2 text-sm font-semibold text-hard-ink" role="alert">
           Gib eine ganze Zahl ab 1 ein.
         </p>
       ) : null}
-      {previewMs != null ? (
+      {draftReady && previewMs != null ? (
         <p className="mt-3 text-base font-semibold" role="status">
           Gewählte Zeit: {previewMs === 60_000 ? '60 Sekunden' : '120 Sekunden'}
         </p>
-      ) : (
-        <p className="mt-3 text-base text-muted">Die Zeit startet erst mit Start.</p>
-      )}
+      ) : null}
+      {!draftReady && !showLiveClock ? <p className="mt-3 text-base text-muted">Die Zeit startet erst mit Start.</p> : null}
       <p className="mt-6 text-center font-display text-7xl tabular-nums leading-none" aria-live="polite">
-        {hasDuration ? clock : '–:––'}
+        {clock ?? '–:––'}
       </p>
       {timer.status === 'finished' ? (
         <p className="mt-4 text-center text-base leading-relaxed" role="status">

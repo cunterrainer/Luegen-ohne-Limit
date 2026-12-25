@@ -26,3 +26,5 @@ Unresolved:
 - GitHub Pages is not enabled. `.github/workflows/pages.yml` is manual only and was not run.
 
 Next action: open `mise exec -- npm run dev` at http://127.0.0.1:5173, or host the `dist` folder and check Add to Home Screen on an iPhone.
+
+Browser check after the first commit: production build driven in headless Chrome at 320×568, 390×844, and 430×932. No horizontal overflow. A round was played (die, card, timer, theme). On 320×568 the digital die sits below the first screen and is reached by scrolling. This was not a physical iPhone.
