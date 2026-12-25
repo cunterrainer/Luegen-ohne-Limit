@@ -1,3 +1,4 @@
+import type { Difficulty } from '../domain/types'
 import type { ScreenName } from '../game/navigation'
 
 export type HelpId = ScreenName | 'recovery'
@@ -71,53 +72,44 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   },
 }
 
-export const fullGuide: Array<{ heading: string; paragraphs: string[] }> = [
-  {
-    heading: 'Worum es geht',
-    paragraphs: [
-      'Ihr bietet darauf, wie viele Antworten ihr zu einer Frage nennen könnt. Wer mitbietet, muss höher gehen. Wer nicht glaubt, fordert zur Challenge heraus.',
-      'Ab drei Personen macht es Spaß, mit mehr geht es auch. Empfohlen ab 14 Jahren. Eine Partie dauert meist 30 bis 90 Minuten.',
-    ],
-  },
-  {
-    heading: 'Eine Runde',
-    paragraphs: [
-      'Die jüngste Person beginnt und würfelt. Die Zahl bestimmt die Stufe der Frage.',
-      'Die Frage wird laut vorgelesen. Sie fragt immer, wie viele Antworten jemand nennen kann.',
-      'Auf dem Zahlenboard trägt man eine Zahl ein. Wer keine Ahnung hat, darf auch lügen.',
-      'Reihum, im Uhrzeigersinn: entweder glauben und eine größere Zahl nennen, oder anzweifeln.',
-      'Beim Zweifel muss die Person ihre Zahl in der Zeit belegen, also so viele passende Antworten nennen.',
-    ],
-  },
-  {
-    heading: 'Würfel in dieser App',
-    paragraphs: [
-      '1 und 2 sind Einfach, 3 und 4 Mittel, 5 und 6 Schwer.',
-      'Ihr könnt den Würfel in der App drehen oder einen echten Würfel nehmen und die Stufe antippen.',
-    ],
-  },
-  {
-    heading: 'Zeit',
-    paragraphs: [
-      'Die App ersetzt die Sanduhr. Bei 1 bis 14 Antworten läuft eine Minute, ab 15 zwei Minuten. Über der Uhr steht immer, welche Zeit gewählt ist.',
-      'Start erst drücken, wenn alle bereit sind. Ab zehn Sekunden färbt sich die Anzeige rot und pulsiert. Den Ton hört man in den letzten fünf Sekunden.',
-      'Wer möchte, zählt die Antworten mit dem Zähler mit. Er ist freiwillig und wird nicht gewertet.',
-      'Weiter bringt euch zurück zu Würfel und Stufe. Die Karte bleibt dabei verbraucht.',
-    ],
-  },
-  {
-    heading: 'Punkte',
-    paragraphs: [
-      'Einfach gibt 1 Punkt, Mittel 2 Punkte und Schwer 3 Punkte.',
-      'Schafft die gefragte Person die Antworten rechtzeitig, bekommt sie die Punkte. Schafft sie es nicht, bekommt die Person, die gezweifelt hat, die Punkte.',
-      'Gewonnen hat, wer zuerst 300 Punkte hat. Die App zählt nicht mit, den Stand schreibt ihr selbst auf.',
-    ],
-  },
-  {
-    heading: 'Speicher',
-    paragraphs: [
-      'Gezogene Karten, die aktuelle Frage und eine laufende Zeit bleiben im Browser dieses Geräts gespeichert. Nach dem Schließen holt Fortsetzen alles zurück.',
-      'Das gilt nur für diese Seite auf diesem Gerät. Ein anderes Handy sieht den Stand nicht.',
-    ],
-  },
+export const guideIntro: string[] = [
+  'Ihr bietet darauf, wie viele Antworten ihr zu einer Frage nennen könnt. Wer mitbietet, muss höher gehen. Wer nicht glaubt, fordert zur Challenge heraus.',
+  'Ab drei Personen macht es Spaß, mit mehr geht es auch. Empfohlen ab 14 Jahren. Eine Partie dauert meist 30 bis 90 Minuten.',
+]
+
+export const guideSteps: Array<{ title: string; text: string }> = [
+  { title: 'Würfeln', text: 'Die jüngste Person beginnt und würfelt. Die Zahl bestimmt die Stufe der Frage.' },
+  { title: 'Frage vorlesen', text: 'Die Frage wird laut vorgelesen. Sie fragt immer, wie viele Antworten jemand nennen kann.' },
+  { title: 'Zahl eintragen', text: 'Auf dem Zahlenboard trägt man eine Zahl ein. Wer keine Ahnung hat, darf auch lügen.' },
+  { title: 'Bieten oder zweifeln', text: 'Reihum, im Uhrzeigersinn: entweder glauben und eine größere Zahl nennen, oder anzweifeln.' },
+  { title: 'Challenge', text: 'Beim Zweifel muss die Person ihre Zahl in der Zeit belegen, also so viele passende Antworten nennen.' },
+]
+
+export const guideDiceRows: Array<{ difficulty: Difficulty; faces: string; points: string }> = [
+  { difficulty: 'easy', faces: '1 und 2', points: '1 Punkt' },
+  { difficulty: 'medium', faces: '3 und 4', points: '2 Punkte' },
+  { difficulty: 'hard', faces: '5 und 6', points: '3 Punkte' },
+]
+
+export const guideDicePointsNotes: string[] = [
+  'Ihr könnt den Würfel in der App drehen oder einen echten Würfel nehmen und die Stufe antippen.',
+  'Schafft die gefragte Person die Antworten rechtzeitig, bekommt sie die Punkte. Schafft sie es nicht, bekommt die Person, die gezweifelt hat, die Punkte.',
+  'Ziel sind 300 Punkte. Die App zählt nicht mit, den Stand schreibt ihr selbst auf.',
+]
+
+export const guideTimeChips: Array<{ label: string; detail: string }> = [
+  { label: '1 bis 14', detail: '60 Sekunden' },
+  { label: '15+', detail: '120 Sekunden' },
+]
+
+export const guideTime: string[] = [
+  'Die App ersetzt die Sanduhr. Über der Uhr steht immer, welche Zeit gewählt ist. Start erst drücken, wenn alle bereit sind.',
+  'Ab zehn Sekunden färbt sich die Anzeige rot und pulsiert. Den Ton hört man in den letzten fünf Sekunden.',
+  'Wer möchte, zählt die Antworten mit dem Zähler mit. Er ist freiwillig und wird nicht gewertet.',
+  'Weiter bringt euch zurück zu Würfel und Stufe. Die Karte bleibt dabei verbraucht.',
+]
+
+export const guideStorage: string[] = [
+  'Gezogene Karten, die aktuelle Frage und eine laufende Zeit bleiben im Browser dieses Geräts gespeichert. Nach dem Schließen holt Fortsetzen alles zurück.',
+  'Das gilt nur für diese Seite auf diesem Gerät. Ein anderes Handy sieht den Stand nicht.',
 ]

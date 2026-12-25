@@ -1,13 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { quietButtonClass, solidButtonClass } from '../components/buttons'
-import { DIFFICULTY_LABEL, type Difficulty, type Question } from '../domain/types'
+import { DIFFICULTY_LABEL, type Question } from '../domain/types'
+import { difficultyCardClass as CARD_CLASS } from '../theme/difficulty'
 import { enterMotion } from '../theme/motion'
-
-const CARD_CLASS: Record<Difficulty, string> = {
-  easy: 'bg-easy text-easy-ink',
-  medium: 'bg-medium text-medium-ink',
-  hard: 'bg-hard text-hard-ink',
-}
 
 type QuestionScreenProps = {
   question: Question

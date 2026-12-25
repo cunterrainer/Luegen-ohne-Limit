@@ -6,12 +6,7 @@ import { remainingQuestions } from '../domain/deck'
 import { difficultyForFace, rollDie } from '../domain/dice'
 import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type GameState } from '../domain/types'
 import { pulse } from '../pwa/haptics'
-
-const CARD_CLASS: Record<Difficulty, string> = {
-  easy: 'bg-easy text-easy-ink',
-  medium: 'bg-medium text-medium-ink',
-  hard: 'bg-hard text-hard-ink',
-}
+import { difficultyCardClass as CARD_CLASS } from '../theme/difficulty'
 
 type DifficultyScreenProps = {
   game: GameState
