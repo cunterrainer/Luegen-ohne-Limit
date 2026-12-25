@@ -14,6 +14,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     paragraphs: [
       'Die App begleitet ein Spiel auf einem Handy. Sie zeigt Frage, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
       'Mit Fortsetzen geht es dort weiter, wo ihr aufgehört habt. Neues Spiel setzt alle Karten zurück, fragt vorher aber nach.',
+      'Nach rechts wischen geht eine Seite zurück, wie der Zurück-Knopf.',
       'Der Spielstand bleibt in diesem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server.',
     ],
   },

@@ -17,6 +17,7 @@ import { RecoveryScreen } from './screens/RecoveryScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { TimerScreen } from './screens/TimerScreen'
 import { UpdatePrompt } from './pwa/UpdatePrompt'
+import { useSwipeBack } from './pwa/useSwipeBack'
 
 export function App() {
   const gameApi = useGame()
@@ -26,6 +27,28 @@ export function App() {
   const [infoOpen, setInfoOpen] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [emptyDifficulty, setEmptyDifficulty] = useState<Difficulty>('easy')
+
+  const question = questionById(game?.currentQuestionId)
+  const visibleScreen: ScreenName = (screen === 'question' || screen === 'timer') && !question ? 'difficulty' : screen
+
+  const backTarget: (() => void) | null = (() => {
+    if (confirming || infoOpen) return null
+    switch (visibleScreen) {
+      case 'difficulty':
+      case 'settings':
+        return () => setScreen('home')
+      case 'question':
+      case 'empty':
+        return () => setScreen('difficulty')
+      case 'timer':
+        return () => setScreen('question')
+      case 'instructions':
+        return () => setScreen(guideReturn)
+      default:
+        return null
+    }
+  })()
+  useSwipeBack(backTarget)
 
   if (!hydrated) {
     return (
@@ -59,8 +82,6 @@ export function App() {
     setScreen('question')
   }
 
-  const question = questionById(game?.currentQuestionId)
-  const visibleScreen: ScreenName = (screen === 'question' || screen === 'timer') && !question ? 'difficulty' : screen
   const helpId: HelpId = storageProblem && visibleScreen === 'home' ? 'recovery' : visibleScreen
   const help = pageHelp[helpId]
 
