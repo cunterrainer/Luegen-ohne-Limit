@@ -1,0 +1,12 @@
+import type { GameState } from '../domain/types'
+
+export type ScreenName = 'home' | 'settings' | 'difficulty' | 'question' | 'timer' | 'empty'
+
+export function continueScreen(game: GameState): ScreenName {
+  const timerNeedsAttention =
+    game.timer.answerCount != null &&
+    (game.timer.status === 'running' || game.timer.status === 'paused' || game.timer.status === 'finished')
+  if (timerNeedsAttention && game.currentQuestionId) return 'timer'
+  if (game.currentQuestionId) return 'question'
+  return 'difficulty'
+}

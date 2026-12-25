@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --color-easy: #b5e4d4;
+  --color-easy-ink: #285548;
+  --color-medium: #c7afe3;
+  --color-medium-ink: #49315e;
+  --color-hard: #f18a91;
+  --color-hard-ink: #612e34;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f0e8;
+  --fg: #2c2824;
+  --muted: #5c564e;
+  --surface: #fffbf5;
+  --line: #e3d9c8;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #202124;
+  --fg: #f3eee6;
+  --muted: #c4beb4;
+  --surface: #2a2c31;
+  --line: #3c3f46;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(255, 255, 255, 0.7), transparent 52%),
+    radial-gradient(70% 45% at 100% 100%, rgba(181, 228, 212, 0.35), transparent 50%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+html[data-theme='dark'] body {
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(255, 255, 255, 0.06), transparent 48%),
+    radial-gradient(70% 45% at 100% 100%, rgba(181, 228, 212, 0.1), transparent 46%),
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #b5e4d4;
+  color: #285548;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
