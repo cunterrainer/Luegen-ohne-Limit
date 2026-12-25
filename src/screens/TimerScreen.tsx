@@ -3,6 +3,7 @@ import { quietButtonClass, solidButtonClass } from '../components/buttons'
 import { DIFFICULTY_LABEL, type Question, type TimerState } from '../domain/types'
 import { LONG_CHALLENGE_MS, SHORT_CHALLENGE_MS, displayedRemaining, formatClock } from '../domain/timer'
 import { cueForSecond, cueLastSeconds, cueTimeUp, unlockTimerCue } from '../pwa/cues'
+import { pulse } from '../pwa/haptics'
 
 const SHORT_COUNT = 1
 const LONG_COUNT = 15
@@ -31,12 +32,15 @@ export function TimerScreen({
   onContinue,
 }: TimerScreenProps) {
   const [tick, setTick] = useState(0)
+  const [namedCount, setNamedCount] = useState(0)
   const seenSecond = useRef<number | null>(null)
   const finishedCued = useRef(false)
   const running = timer.status === 'running'
   const paused = timer.status === 'paused'
   const finished = timer.status === 'finished'
   const idle = timer.status === 'idle'
+  const canCount = running || paused
+  const showCounter = canCount || finished
   const remaining = displayedRemaining(timer, Date.now())
   const secondsLeft = running ? Math.ceil(remaining / 1000) : null
   const urgent = secondsLeft != null && secondsLeft <= 10
@@ -68,6 +72,10 @@ export function TimerScreen({
     seenSecond.current = secondsLeft
     if (cueForSecond(secondsLeft) === 'tick') cueLastSeconds()
   }, [running, secondsLeft])
+
+  useEffect(() => {
+    if (idle) setNamedCount(0)
+  }, [idle])
 
   useEffect(() => {
     if (finished && !finishedCued.current) {
@@ -106,10 +114,43 @@ export function TimerScreen({
         role={urgent || finished ? 'alert' : 'status'}
         aria-live={urgent || finished ? 'assertive' : 'polite'}
       >
-        {urgent ? <p className="text-sm font-semibold tracking-[0.14em] uppercase">Noch {secondsLeft} Sekunden</p> : null}
+        {timer.durationMs != null ? (
+          <p className="text-sm font-semibold tracking-[0.14em] uppercase">
+            {shortSelected ? '1 bis 14 · 60 Sekunden' : '15+ · 120 Sekunden'}
+          </p>
+        ) : null}
+        {urgent ? <p className="mt-1 text-sm font-semibold tracking-[0.14em] uppercase">Noch {secondsLeft} Sekunden</p> : null}
         {finished ? <p className="font-display text-5xl leading-none">Zeit ist um</p> : null}
         <p className={`font-display tabular-nums leading-none ${finished ? 'mt-3 text-6xl' : 'text-7xl'}`}>{clock ?? '–:––'}</p>
       </div>
+
+      {showCounter ? (
+        <div className="mt-4 grid gap-2">
+          <button
+            type="button"
+            disabled={!canCount}
+            aria-label={`Antwort zählen, aktuell ${namedCount}`}
+            onClick={() => {
+              pulse(12)
+              setNamedCount((count) => count + 1)
+            }}
+            className="min-h-24 rounded-3xl border border-line bg-surface px-5 py-3 text-left disabled:opacity-70"
+          >
+            <span className="block text-sm font-semibold tracking-[0.14em] text-muted uppercase">Antwort zählen</span>
+            <span className="mt-1 block font-display text-5xl leading-none tabular-nums">{namedCount}</span>
+          </button>
+          <p className="text-sm leading-relaxed text-muted">Freiwillig, ohne Wertung.</p>
+          {namedCount > 0 && canCount ? (
+            <button
+              type="button"
+              className="min-h-11 self-start rounded-full px-2 text-sm font-semibold text-muted"
+              onClick={() => setNamedCount(0)}
+            >
+              Zähler zurücksetzen
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="mt-auto grid gap-3 pt-6">
         {running || paused || finished ? (

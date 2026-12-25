@@ -43,8 +43,9 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   timer: {
     title: 'Die Zeit',
     paragraphs: [
-      'Bei 1 bis 14 Antworten habt ihr eine Minute, bei 15 oder mehr zwei. Die Zeit läuft erst, wenn du Start drückst.',
-      'In den letzten zehn Sekunden blinkt die Anzeige rot. In den letzten fünf Sekunden gibt es einen Ton, und wenn die Zeit um ist, noch einen.',
+      'Bei 1 bis 14 Antworten habt ihr eine Minute, ab 15 zwei. Die Zeit läuft erst, wenn du Start drückst. Über der Uhr steht immer, welche Zeit gewählt ist.',
+      'In den letzten zehn Sekunden pulsiert die Anzeige rot. In den letzten fünf Sekunden gibt es einen Ton, und wenn die Zeit um ist, noch einen.',
+      'Wer mag, tippt bei jeder genannten Antwort auf den Zähler. Er ist nur eine Hilfe und wird nicht gewertet.',
       'Runde beenden bringt euch zurück zu Würfel und Stufe. Schafft die Person die Antworten, bekommt sie die Punkte der Stufe. Sonst bekommt die Person, die gezweifelt hat, die Punkte.',
     ],
   },
@@ -98,8 +99,9 @@ export const fullGuide: Array<{ heading: string; paragraphs: string[] }> = [
   {
     heading: 'Zeit',
     paragraphs: [
-      'Die App ersetzt die Sanduhr. Bei 1 bis 14 Antworten läuft eine Minute, bei 15 oder mehr zwei Minuten.',
+      'Die App ersetzt die Sanduhr. Bei 1 bis 14 Antworten läuft eine Minute, ab 15 zwei Minuten. Über der Uhr steht immer, welche Zeit gewählt ist.',
       'Start erst drücken, wenn alle bereit sind. Ab zehn Sekunden färbt sich die Anzeige rot und pulsiert. Den Ton hört man in den letzten fünf Sekunden.',
+      'Wer möchte, zählt die Antworten mit dem Zähler mit. Er ist freiwillig und wird nicht gewertet.',
       'Runde beenden bringt euch zurück zu Würfel und Stufe. Die Karte bleibt dabei verbraucht.',
     ],
   },
