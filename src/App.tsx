@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { InfoSheet } from './components/InfoSheet'
+import { pageHelp, type HelpId } from './content/help'
 import { TimerChip } from './components/TimerChip'
 import { questionById } from './data/questions'
 import { useGame } from './game/GameProvider'
@@ -9,6 +11,7 @@ import type { Difficulty } from './domain/types'
 import { DifficultyScreen } from './screens/DifficultyScreen'
 import { EmptyDeckScreen } from './screens/EmptyDeckScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { InstructionsScreen } from './screens/InstructionsScreen'
 import { QuestionScreen } from './screens/QuestionScreen'
 import { RecoveryScreen } from './screens/RecoveryScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
@@ -19,12 +22,14 @@ export function App() {
   const gameApi = useGame()
   const { hydrated, game, storageProblem, persistFailed, progress, startNewGame, draw } = gameApi
   const [screen, setScreen] = useState<ScreenName>('home')
+  const [guideReturn, setGuideReturn] = useState<ScreenName>('home')
+  const [infoOpen, setInfoOpen] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [emptyDifficulty, setEmptyDifficulty] = useState<Difficulty>('easy')
 
   if (!hydrated) {
     return (
-      <Frame>
+      <Frame onInfo={() => setInfoOpen(true)}>
         <p className="mt-16 text-lg">Wird geladen…</p>
       </Frame>
     )
@@ -56,11 +61,22 @@ export function App() {
 
   const question = questionById(game?.currentQuestionId)
   const visibleScreen: ScreenName = (screen === 'question' || screen === 'timer') && !question ? 'difficulty' : screen
+  const helpId: HelpId = storageProblem && visibleScreen === 'home' ? 'recovery' : visibleScreen
+  const help = pageHelp[helpId]
+
+  function openGuide() {
+    if (visibleScreen !== 'instructions') setGuideReturn(visibleScreen)
+    setInfoOpen(false)
+    setScreen('instructions')
+  }
 
   return (
-    <Frame>
-      {game && game.timer.status === 'running' && game.timer.deadlineAt != null && visibleScreen !== 'timer' ? (
-        <TimerChip deadlineAt={game.timer.deadlineAt} onOpen={() => setScreen('timer')} />
+    <Frame onInfo={() => setInfoOpen(true)}>
+      {game && visibleScreen !== 'timer' && (game.timer.status === 'running' || game.timer.status === 'finished') ? (
+        <TimerChip
+          deadlineAt={game.timer.status === 'running' ? game.timer.deadlineAt : null}
+          onOpen={() => setScreen('timer')}
+        />
       ) : null}
 
       {storageProblem && visibleScreen === 'home' ? (
@@ -74,6 +90,7 @@ export function App() {
           onNewGame={requestNewGame}
           onContinue={() => game && setScreen(continueScreen(game))}
           onSettings={() => setScreen('settings')}
+          onGuide={openGuide}
         />
       ) : null}
 
@@ -90,7 +107,6 @@ export function App() {
           question={question}
           remaining={remainingQuestions(game, question.difficulty).length}
           onChallenge={() => setScreen('timer')}
-          onNext={() => drawDifficulty(question.difficulty)}
           onDifficulty={() => setScreen('difficulty')}
           onHome={() => setScreen('home')}
         />
@@ -102,11 +118,14 @@ export function App() {
           timer={game.timer}
           onBack={() => setScreen('question')}
           onAnswerCount={gameApi.setAnswerCount}
-          onClearAnswerCount={gameApi.clearAnswerCount}
           onStart={gameApi.startTimer}
           onPause={gameApi.pauseTimer}
           onResume={gameApi.resumeTimer}
           onReset={gameApi.resetTimer}
+          onContinue={() => {
+            gameApi.clearTimer()
+            setScreen('difficulty')
+          }}
         />
       ) : null}
 
@@ -118,6 +137,8 @@ export function App() {
         />
       ) : null}
 
+      {visibleScreen === 'instructions' ? <InstructionsScreen onBack={() => setScreen(guideReturn)} /> : null}
+
       {confirming ? (
         <ConfirmDialog
           title="Neues Spiel?"
@@ -127,14 +148,32 @@ export function App() {
           onCancel={() => setConfirming(false)}
         />
       ) : null}
+      {infoOpen ? (
+        <InfoSheet
+          title={help.title}
+          paragraphs={help.paragraphs}
+          onClose={() => setInfoOpen(false)}
+          onOpenGuide={visibleScreen === 'instructions' ? null : openGuide}
+        />
+      ) : null}
       <UpdatePrompt />
     </Frame>
   )
 }
 
-function Frame({ children }: { children: ReactNode }) {
+function Frame({ children, onInfo }: { children: ReactNode; onInfo: () => void }) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="mb-3 flex justify-end">
+        <button
+          type="button"
+          aria-label="Info zu dieser Seite"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-line font-display text-xl leading-none"
+          onClick={onInfo}
+        >
+          i
+        </button>
+      </div>
       {children}
     </div>
   )

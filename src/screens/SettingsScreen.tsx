@@ -10,7 +10,7 @@ export function SettingsScreen({ onBack, onNewGame }: SettingsScreenProps) {
   return (
     <div className="flex flex-1 flex-col">
       <button type="button" className="min-h-11 self-start rounded-full px-1 text-base font-semibold" onClick={onBack}>
-        Zurück
+        Zurück zur Übersicht
       </button>
       <div className="mt-6">
         <ThemeSelector />

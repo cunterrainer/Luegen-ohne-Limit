@@ -28,6 +28,7 @@ type GameContextValue = {
   pauseTimer: () => void
   resumeTimer: () => void
   resetTimer: () => void
+  clearTimer: () => void
 }
 
 const GameContext = createContext<GameContextValue | null>(null)
@@ -161,6 +162,9 @@ export function GameProvider({
     pauseTimer: () => patchTimer((timer, now) => pauseTimer(timer, now)),
     resumeTimer: () => patchTimer((timer, now) => resumeTimer(timer, now)),
     resetTimer: () => patchTimer((timer) => resetTimer(timer)),
+    clearTimer: () => {
+      setGame((current) => (current ? { ...current, timer: emptyTimer() } : current))
+    },
   }
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>

@@ -8,9 +8,10 @@ type HomeScreenProps = {
   onNewGame: () => void
   onContinue: () => void
   onSettings: () => void
+  onGuide: () => void
 }
 
-export function HomeScreen({ canContinue, persistFailed, onNewGame, onContinue, onSettings }: HomeScreenProps) {
+export function HomeScreen({ canContinue, persistFailed, onNewGame, onContinue, onSettings, onGuide }: HomeScreenProps) {
   const motionProps = enterMotion(useReducedMotion())
 
   return (
@@ -43,6 +44,9 @@ export function HomeScreen({ canContinue, persistFailed, onNewGame, onContinue, 
         ) : null}
         <button type="button" className={canContinue ? quietButtonClass : solidButtonClass} onClick={onNewGame}>
           Neues Spiel
+        </button>
+        <button type="button" className={quietButtonClass} onClick={onGuide}>
+          Anleitung
         </button>
       </div>
     </motion.div>

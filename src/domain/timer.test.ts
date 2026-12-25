@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   configureAnswerCount,
+  displayedRemaining,
   durationForAnswerCount,
   emptyTimer,
   formatClock,
@@ -83,5 +84,13 @@ describe('timer controls', () => {
     expect(formatClock(60_000)).toBe('1:00')
     expect(formatClock(1)).toBe('0:01')
     expect(formatClock(0)).toBe('0:00')
+  })
+
+  it('never shows more than the chosen duration when the clock sample is old', () => {
+    const started = startTimer(configureAnswerCount(emptyTimer(), 14), 10_000)
+    expect(displayedRemaining(started, 5_000)).toBe(60_000)
+    expect(formatClock(displayedRemaining(started, 5_000))).toBe('1:00')
+    const long = startTimer(configureAnswerCount(emptyTimer(), 15), 20_000)
+    expect(formatClock(displayedRemaining(long, 0))).toBe('2:00')
   })
 })

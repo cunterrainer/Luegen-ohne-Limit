@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { quietButtonClass, solidButtonClass } from '../components/buttons'
+import { solidButtonClass } from '../components/buttons'
 import { DIFFICULTY_LABEL, type Difficulty, type Question } from '../domain/types'
 import { enterMotion } from '../theme/motion'
 
@@ -13,22 +13,21 @@ type QuestionScreenProps = {
   question: Question
   remaining: number
   onChallenge: () => void
-  onNext: () => void
   onDifficulty: () => void
   onHome: () => void
 }
 
-export function QuestionScreen({ question, remaining, onChallenge, onNext, onDifficulty, onHome }: QuestionScreenProps) {
+export function QuestionScreen({ question, remaining, onChallenge, onDifficulty, onHome }: QuestionScreenProps) {
   const motionProps = enterMotion(useReducedMotion())
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onHome}>
-          Start
+          Zur Übersicht
         </button>
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onDifficulty}>
-          Andere Stufe
+          Zurück zur Auswahl
         </button>
       </div>
       <motion.article
@@ -44,9 +43,6 @@ export function QuestionScreen({ question, remaining, onChallenge, onNext, onDif
       <div className="mt-auto grid gap-3 pt-5">
         <button type="button" className={solidButtonClass} onClick={onChallenge}>
           Herausforderung
-        </button>
-        <button type="button" className={quietButtonClass} onClick={onNext}>
-          Nächste Karte
         </button>
       </div>
     </div>

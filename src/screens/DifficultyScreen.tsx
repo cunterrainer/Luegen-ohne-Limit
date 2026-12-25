@@ -77,9 +77,9 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onBack}>
-          Zurück
+          Zurück zur Übersicht
         </button>
         <button type="button" className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-semibold" onClick={onSettings}>
           Einstellungen

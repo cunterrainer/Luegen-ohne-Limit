@@ -19,11 +19,11 @@ export function EmptyDeckScreen({
       </p>
       <div className="mt-auto grid gap-3 pt-10">
         <button type="button" className={solidButtonClass} onClick={onChooseDifficulty}>
-          Andere Stufe
+          Zurück zur Auswahl
         </button>
         {onShowLastCard ? (
           <button type="button" className="min-h-14 w-full rounded-2xl border border-line px-4 text-lg font-semibold" onClick={onShowLastCard}>
-            Letzte Karte
+            Zurück zur letzten Karte
           </button>
         ) : null}
       </div>

@@ -99,6 +99,12 @@ export function visibleRemaining(timer: TimerState, now: number): number {
   return Math.max(0, timer.remainingMs ?? 0)
 }
 
+export function displayedRemaining(timer: TimerState, now: number): number {
+  const remaining = visibleRemaining(timer, now)
+  if (timer.durationMs == null) return remaining
+  return Math.min(timer.durationMs, remaining)
+}
+
 export function formatClock(ms: number): string {
   const safe = Number.isFinite(ms) ? Math.max(0, ms) : 0
   const totalSeconds = safe === 0 ? 0 : Math.ceil(safe / 1000)
