@@ -29,7 +29,7 @@ export function HomeScreen({ canContinue, persistFailed, onNewGame, onContinue, 
         <br />
         Limit
       </h1>
-      <p className="mt-6 max-w-[20rem] text-lg leading-relaxed">Eine Frage, ein Würfel, eine Herausforderung.</p>
+      <p className="mt-6 max-w-[20rem] text-lg leading-relaxed">Eine Frage, ein Würfel, ein Beweis.</p>
       {persistFailed ? (
         <p className="mt-4 text-sm leading-relaxed text-hard-ink" role="status">
           Der Spielstand konnte hier nicht gespeichert werden. Der Browser blockiert den Speicher vielleicht.

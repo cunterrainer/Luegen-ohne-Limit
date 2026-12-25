@@ -37,7 +37,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     paragraphs: [
       'Lies die Frage laut vor. Dann nennt jemand eine Zahl auf dem Zahlenboard, ehrlich oder als Bluff.',
       'Die nächste Person glaubt die Zahl und bietet höher, oder sie zweifelt.',
-      'Erst beim Zweifel geht es zur Herausforderung. Mit Nächste Karte kommt eine neue Frage aus derselben Stufe. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
+      'Erst beim Zweifel geht es zum Beweis. Mit Nächste Karte kommt eine neue Frage aus derselben Stufe. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
     ],
   },
   timer: {

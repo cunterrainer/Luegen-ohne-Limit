@@ -101,7 +101,7 @@ export function TimerScreen({
         Zurück zur Karte
       </button>
       <p className="mt-4 text-sm font-semibold tracking-[0.14em] text-muted uppercase">{DIFFICULTY_LABEL[question.difficulty]}</p>
-      <h1 className="mt-2 font-display text-4xl leading-none">Herausforderung</h1>
+      <h1 className="mt-2 font-display text-4xl leading-none">Beweis</h1>
       <p className="mt-3 text-base leading-relaxed">{question.text}</p>
 
       {idle ? (
