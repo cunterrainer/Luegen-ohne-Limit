@@ -23,7 +23,7 @@ describe('help', () => {
     expect(all).toContain('300')
     expect(all).toContain('Browser')
     expect(guideDiceRows.map((row) => row.faces).join(' ')).toContain('1 und 2')
-    expect(guideDiceRows.map((row) => row.points).join(' ')).toContain('1 Punkt')
+    expect(guideDiceRows.map((row) => row.points).join(' ')).toContain('10 Punkte')
     expect(guideTimeChips.map((chip) => chip.detail).join(' ')).toContain('60 Sekunden')
     expect(guideTimeChips.map((chip) => chip.label).join(' ')).toContain('15+')
   })

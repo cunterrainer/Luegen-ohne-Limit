@@ -28,7 +28,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   difficulty: {
     title: 'Würfel und Stufe',
     paragraphs: [
-      'Eine 1 oder 2 ergibt Einfach (1 Punkt), 3 oder 4 Mittel (2 Punkte), 5 oder 6 Schwer (3 Punkte).',
+      'Eine 1 oder 2 ergibt Einfach (10 Punkte), 3 oder 4 Mittel (20 Punkte), 5 oder 6 Schwer (30 Punkte).',
       'Du kannst am Handy würfeln oder einen echten Würfel nehmen und die Stufe selbst antippen.',
       'Die Person, die am jüngsten ist, fängt an. Danach geht es im Uhrzeigersinn weiter.',
     ],
@@ -86,9 +86,9 @@ export const guideSteps: Array<{ title: string; text: string }> = [
 ]
 
 export const guideDiceRows: Array<{ difficulty: Difficulty; faces: string; points: string }> = [
-  { difficulty: 'easy', faces: '1 und 2', points: '1 Punkt' },
-  { difficulty: 'medium', faces: '3 und 4', points: '2 Punkte' },
-  { difficulty: 'hard', faces: '5 und 6', points: '3 Punkte' },
+  { difficulty: 'easy', faces: '1 und 2', points: '10 Punkte' },
+  { difficulty: 'medium', faces: '3 und 4', points: '20 Punkte' },
+  { difficulty: 'hard', faces: '5 und 6', points: '30 Punkte' },
 ]
 
 export const guideDicePointsNotes: string[] = [
