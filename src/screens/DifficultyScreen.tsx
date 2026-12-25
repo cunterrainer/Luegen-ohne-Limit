@@ -108,7 +108,7 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
             <DieFace face={displayFace} />
           </motion.div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Am Telefon</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Am Handy</p>
             <p className="mt-1 font-display text-3xl leading-none" aria-live="polite">
               {result ? `${result.face} · ${DIFFICULTY_LABEL[result.difficulty]}` : rolling ? '…' : 'Würfel'}
             </p>

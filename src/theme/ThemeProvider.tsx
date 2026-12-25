@@ -55,7 +55,7 @@ export function useTheme(): ThemeContextValue {
 }
 
 const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; hint: string }> = [
-  { value: 'system', label: 'Automatisch', hint: 'Wie die Einstellung am iPhone' },
+  { value: 'system', label: 'Automatisch', hint: 'Wie die Einstellung am Handy' },
   { value: 'light', label: 'Hell', hint: 'Helles Papier' },
   { value: 'dark', label: 'Dunkel', hint: 'Dunkles Grau' },
 ]

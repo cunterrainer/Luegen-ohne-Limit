@@ -12,7 +12,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   home: {
     title: 'Startseite',
     paragraphs: [
-      'Die App begleitet ein Spiel auf einem Telefon. Sie zeigt Frage, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
+      'Die App begleitet ein Spiel auf einem Handy. Sie zeigt Frage, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
       'Mit Fortsetzen geht es dort weiter, wo ihr aufgehört habt. Neues Spiel setzt alle Karten zurück, fragt vorher aber nach.',
       'Der Spielstand bleibt in diesem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server.',
     ],
@@ -29,7 +29,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     title: 'Würfel und Stufe',
     paragraphs: [
       'Eine 1 oder 2 ergibt Einfach (1 Punkt), 3 oder 4 Mittel (2 Punkte), 5 oder 6 Schwer (3 Punkte).',
-      'Du kannst am Telefon würfeln oder einen echten Würfel nehmen und die Stufe selbst antippen.',
+      'Du kannst am Handy würfeln oder einen echten Würfel nehmen und die Stufe selbst antippen.',
       'Die Person, die am jüngsten ist, fängt an. Danach geht es im Uhrzeigersinn weiter.',
     ],
   },
