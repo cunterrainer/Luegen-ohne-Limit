@@ -37,7 +37,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     paragraphs: [
       'Lies die Frage laut vor. Dann nennt jemand eine Zahl auf dem Zahlenboard, ehrlich oder als Bluff.',
       'Die nächste Person glaubt die Zahl und bietet höher, oder sie zweifelt.',
-      'Erst beim Zweifel geht es zum Beweis. Mit Nächste Karte kommt eine neue Frage aus derselben Stufe. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
+      'Erst beim Zweifel geht es zur Challenge. Mit Nächste Karte kommt eine neue Frage aus derselben Stufe. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
     ],
   },
   timer: {
@@ -75,7 +75,7 @@ export const fullGuide: Array<{ heading: string; paragraphs: string[] }> = [
   {
     heading: 'Worum es geht',
     paragraphs: [
-      'Ihr bietet darauf, wie viele Antworten ihr zu einer Frage nennen könnt. Wer mitbietet, muss höher gehen. Wer nicht glaubt, verlangt den Beweis.',
+      'Ihr bietet darauf, wie viele Antworten ihr zu einer Frage nennen könnt. Wer mitbietet, muss höher gehen. Wer nicht glaubt, fordert zur Challenge heraus.',
       'Ab drei Personen macht es Spaß, mit mehr geht es auch. Empfohlen ab 14 Jahren. Eine Partie dauert meist 30 bis 90 Minuten.',
     ],
   },

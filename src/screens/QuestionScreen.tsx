@@ -45,7 +45,7 @@ export function QuestionScreen({ question, remaining, onChallenge, onDifficulty,
       </motion.article>
       <div className="mt-auto grid gap-3 pt-5">
         <button type="button" className={solidButtonClass} onClick={onChallenge}>
-          Zum Beweis
+          Zur Challenge
         </button>
         <button type="button" className={quietButtonClass} onClick={onNext}>
           Nächste Karte

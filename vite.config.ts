@@ -23,7 +23,7 @@ export default defineConfig({
             manifest: {
               name: 'Lügen ohne Limit',
               short_name: 'Lügen',
-              description: 'Begleiter für das Partyspiel Lügen ohne Limit. Eine Frage, ein Würfel, ein Beweis.',
+              description: 'Begleiter für das Partyspiel Lügen ohne Limit. Eine Frage, ein Würfel, eine Challenge.',
               lang: 'de',
               dir: 'ltr',
               display: 'standalone',
