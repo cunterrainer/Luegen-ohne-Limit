@@ -5,7 +5,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   home: {
     title: 'Home',
     paragraphs: [
-      'The app accompanies one game on one phone. It shows the question, the die and the time. You write down names and points yourselves.',
+      'The app accompanies one game on one phone. It shows the question, the die and the time. You write down the points yourselves.',
       'Continue picks up where you left off. New game puts all cards back, but asks first.',
       'Swiping right goes back one page, just like the back button.',
       'The saved game stays in this browser on this device. There is no account and no server.',
@@ -17,6 +17,15 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
       'Choose the language and appearance here. Both are remembered on this device.',
       'New game puts all drawn cards back. The previous deck is gone after that.',
       'Language and appearance do not change which cards have already been drawn.',
+    ],
+  },
+  players: {
+    title: 'Names',
+    paragraphs: [
+      'Names are optional. Without them, you simply bid clockwise.',
+      'With three or more names, tap who drew the first card. That person starts and the rest is drawn at random. The order applies to the whole card and then repeats from the start.',
+      'On every further card, the next person clockwise starts. If someone else should start, tap their name. The order is then drawn again, and Undo brings the old one back.',
+      'The names stay on this device, even after a new game. Here you can drag them by the handle when you change seats, or delete them.',
     ],
   },
   difficulty: {
@@ -32,6 +41,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     paragraphs: [
       'Read the question out loud. Then someone puts a number on the number board, honestly or as a bluff.',
       'The next person believes the number and bids higher, or doubts it.',
+      'If you entered at least three names, the bidding order is shown below the question. If someone else starts, tap their name. With Next card, the same person starts again.',
       'Only a doubt leads to the challenge. Next card brings a new question from the same level. Drawn cards stay drawn, even if you abandon the round.',
     ],
   },
@@ -73,7 +83,7 @@ export const guideSteps: Array<{ title: string; text: string }> = [
   { title: 'Roll', text: 'The youngest person starts and rolls. The number decides the level of the question.' },
   { title: 'Read the question', text: 'The question is read out loud. It always asks how many answers someone can name.' },
   { title: 'Enter a number', text: 'Write a number on the number board. If you have no idea, you are allowed to lie.' },
-  { title: 'Bid or doubt', text: 'Taking turns clockwise: either believe it and name a higher number, or doubt it.' },
+  { title: 'Bid or doubt', text: 'Taking turns, clockwise or in the random order: either believe it and name a higher number, or doubt it.' },
   { title: 'Challenge', text: 'When doubted, the person has to prove their number in time by naming that many correct answers.' },
 ]
 
@@ -104,4 +114,5 @@ export const guideTime: string[] = [
 export const guideStorage: string[] = [
   'Drawn cards, the current question and a running timer are saved in the browser on this device. After closing the app, Continue brings everything back.',
   'This only applies to this page on this device. Another phone does not see the saved game.',
+  'Names you entered are also saved only here, until you remove them.',
 ]

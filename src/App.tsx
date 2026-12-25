@@ -1,18 +1,22 @@
 import { useState, type ReactNode } from 'react'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { TurnOrder } from './components/TurnOrder'
 import { InfoSheet } from './components/InfoSheet'
 import { helpContent, type HelpId } from './content/help'
 import { TimerChip } from './components/TimerChip'
 import { questionById } from './data/questions'
 import { useGame } from './game/GameProvider'
+import { usePlayers } from './game/usePlayers'
 import { continueScreen, type ScreenName } from './game/navigation'
 import { useLanguage } from './i18n/LanguageProvider'
 import { remainingQuestions } from './domain/deck'
+import { MIN_PLAYERS_FOR_ORDER, nextStarter, orderFor } from './domain/players'
 import type { Difficulty } from './domain/types'
 import { DifficultyScreen } from './screens/DifficultyScreen'
 import { EmptyDeckScreen } from './screens/EmptyDeckScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { InstructionsScreen } from './screens/InstructionsScreen'
+import { PlayersScreen } from './screens/PlayersScreen'
 import { QuestionScreen } from './screens/QuestionScreen'
 import { RecoveryScreen } from './screens/RecoveryScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
@@ -24,6 +28,7 @@ export function App() {
   const { language, t } = useLanguage()
   const gameApi = useGame()
   const { hydrated, game, storageProblem, persistFailed, progress, startNewGame, draw } = gameApi
+  const { players, add, remove, reorder, chooseStarter, changeStarter, undoChange } = usePlayers()
   const [screen, setScreen] = useState<ScreenName>('home')
   const [guideReturn, setGuideReturn] = useState<ScreenName>('home')
   const [infoOpen, setInfoOpen] = useState(false)
@@ -38,6 +43,7 @@ export function App() {
     switch (visibleScreen) {
       case 'difficulty':
       case 'settings':
+      case 'players':
         return () => setScreen('home')
       case 'question':
       case 'empty':
@@ -74,13 +80,16 @@ export function App() {
     setScreen('difficulty')
   }
 
-  function drawDifficulty(difficulty: Difficulty) {
+  function drawDifficulty(difficulty: Difficulty, swapped = false) {
     const result = draw(difficulty)
     if (result.status === 'exhausted') {
       setEmptyDifficulty(difficulty)
       setScreen('empty')
       return
     }
+    const { gameId } = result.state
+    const starter = players.names.length >= MIN_PLAYERS_FOR_ORDER ? nextStarter(players, gameId, swapped) : null
+    if (starter) chooseStarter(gameId, result.question.id, starter)
     setScreen('question')
   }
 
@@ -114,6 +123,7 @@ export function App() {
           onContinue={() => game && setScreen(continueScreen(game))}
           onSettings={() => setScreen('settings')}
           onGuide={openGuide}
+          onPlayers={() => setScreen('players')}
         />
       ) : null}
 
@@ -121,18 +131,33 @@ export function App() {
         <SettingsScreen onBack={() => setScreen('home')} onNewGame={requestNewGame} />
       ) : null}
 
+      {visibleScreen === 'players' ? (
+        <PlayersScreen names={players.names} onAdd={add} onRemove={remove} onReorder={reorder} onBack={() => setScreen('home')} />
+      ) : null}
+
       {visibleScreen === 'difficulty' && game ? (
-        <DifficultyScreen game={game} onBack={() => setScreen('home')} onSettings={() => setScreen('settings')} onDraw={drawDifficulty} />
+        <DifficultyScreen game={game} onBack={() => setScreen('home')} onSettings={() => setScreen('settings')} onDraw={(difficulty) => drawDifficulty(difficulty)} />
       ) : null}
 
       {visibleScreen === 'question' && question && game ? (
         <QuestionScreen
           question={question}
           remaining={remainingQuestions(game, question.difficulty).length}
+          turnOrder={
+            players.names.length >= MIN_PLAYERS_FOR_ORDER ? (
+              <TurnOrder
+                key={`turns-${question.id}`}
+                names={players.names}
+                order={orderFor(players, game.gameId, question.id)}
+                onChoose={(name) => changeStarter(game.gameId, question.id, name)}
+                onUndo={undoChange}
+              />
+            ) : null
+          }
           onChallenge={() => setScreen('timer')}
           onDifficulty={() => setScreen('difficulty')}
           onHome={() => setScreen('home')}
-          onNext={() => drawDifficulty(question.difficulty)}
+          onNext={() => drawDifficulty(question.difficulty, true)}
         />
       ) : null}
 

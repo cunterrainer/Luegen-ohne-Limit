@@ -4,7 +4,7 @@ The interface copy is German by default and also available in English. Keep both
 
 Question text in `src/data/catalog.de.txt` is approved wording: do not rewrite or invent cards. `src/data/catalog.en.txt` is its translation, line by line in the same order, because card ids are positional. Do not reorder one file without the other.
 
-The app is one shared phone. It has no players, accounts, scores, or network API. Do not add those.
+The app is one shared phone. Names are optional, stay in this browser, and only serve the random bidding order (`src/domain/players.ts`); without them the app must work the same. It has no accounts, scores, or network API. Do not add those.
 
 Dev and preview servers stay on `127.0.0.1`. Do not bind `0.0.0.0`.
 

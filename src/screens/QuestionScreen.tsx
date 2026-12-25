@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
+import type { ReactNode } from 'react'
 import { quietButtonClass, solidButtonClass } from '../components/buttons'
 import type { Question } from '../domain/types'
 import { useLanguage } from '../i18n/LanguageProvider'
@@ -8,13 +9,14 @@ import { enterMotion } from '../theme/motion'
 type QuestionScreenProps = {
   question: Question
   remaining: number
+  turnOrder: ReactNode
   onChallenge: () => void
   onDifficulty: () => void
   onHome: () => void
   onNext: () => void
 }
 
-export function QuestionScreen({ question, remaining, onChallenge, onDifficulty, onHome, onNext }: QuestionScreenProps) {
+export function QuestionScreen({ question, remaining, turnOrder, onChallenge, onDifficulty, onHome, onNext }: QuestionScreenProps) {
   const { t } = useLanguage()
   const motionProps = enterMotion(useReducedMotion())
 
@@ -40,6 +42,7 @@ export function QuestionScreen({ question, remaining, onChallenge, onDifficulty,
           {t.cardsLeftInLevel(remaining)}
         </p>
       </motion.article>
+      {turnOrder}
       <div className="mt-auto grid gap-3 pt-5">
         <button type="button" className={solidButtonClass} onClick={onChallenge}>
           {t.toChallenge}

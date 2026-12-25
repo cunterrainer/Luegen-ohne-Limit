@@ -5,7 +5,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
   home: {
     title: 'Startseite',
     paragraphs: [
-      'Die App begleitet ein Spiel auf einem Handy. Sie zeigt Frage, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
+      'Die App begleitet ein Spiel auf einem Handy. Sie zeigt Frage, Würfel und Zeit. Punkte schreibt ihr selbst auf.',
       'Mit Fortsetzen geht es dort weiter, wo ihr aufgehört habt. Neues Spiel setzt alle Karten zurück, fragt vorher aber nach.',
       'Nach rechts wischen geht eine Seite zurück, wie der Zurück-Knopf.',
       'Der Spielstand bleibt in diesem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server.',
@@ -17,6 +17,15 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
       'Sprache und Darstellung wählst du hier. Beides bleibt auf diesem Gerät erhalten.',
       'Neues Spiel setzt alle gezogenen Karten zurück. Den bisherigen Stapel gibt es danach nicht mehr.',
       'Sprache und Darstellung ändern nichts an den Karten, die schon gezogen sind.',
+    ],
+  },
+  players: {
+    title: 'Namen',
+    paragraphs: [
+      'Namen sind freiwillig. Ohne sie bietet ihr einfach im Uhrzeigersinn.',
+      'Ab drei Namen tippt ihr bei der ersten Karte an, wer sie gezogen hat. Diese Person fängt an, der Rest wird ausgelost. Die Reihenfolge gilt für die ganze Karte und beginnt danach von vorn.',
+      'Bei jeder weiteren Karte fängt die nächste Person im Uhrzeigersinn an. Soll jemand anderes anfangen, tippt auf den Namen. Dann wird neu gelost, und mit Rückgängig kommt die alte Reihenfolge zurück.',
+      'Die Namen bleiben auf diesem Gerät, auch nach einem neuen Spiel. Hier könnt ihr sie am Griff verschieben, wenn ihr euch umsetzt, oder löschen.',
     ],
   },
   difficulty: {
@@ -32,6 +41,7 @@ export const pageHelp: Record<HelpId, HelpBlock> = {
     paragraphs: [
       'Lies die Frage laut vor. Dann nennt jemand eine Zahl auf dem Zahlenboard, ehrlich oder als Bluff.',
       'Die nächste Person glaubt die Zahl und bietet höher, oder sie zweifelt.',
+      'Habt ihr mindestens drei Namen eingetragen, steht unter der Frage, in welcher Reihenfolge ihr bietet. Fängt jemand anderes an, tippt auf den Namen. Bei Nächste Karte fängt dieselbe Person noch einmal an.',
       'Erst beim Zweifel geht es zur Challenge. Mit Nächste Karte kommt eine neue Frage aus derselben Stufe. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
     ],
   },
@@ -75,7 +85,7 @@ export const guideSteps: Array<{ title: string; text: string }> = [
   { title: 'Würfeln', text: 'Die jüngste Person beginnt und würfelt. Die Zahl bestimmt die Stufe der Frage.' },
   { title: 'Frage vorlesen', text: 'Die Frage wird laut vorgelesen. Sie fragt immer, wie viele Antworten jemand nennen kann.' },
   { title: 'Zahl eintragen', text: 'Auf dem Zahlenboard trägt man eine Zahl ein. Wer keine Ahnung hat, darf auch lügen.' },
-  { title: 'Bieten oder zweifeln', text: 'Reihum, im Uhrzeigersinn: entweder glauben und eine größere Zahl nennen, oder anzweifeln.' },
+  { title: 'Bieten oder zweifeln', text: 'Reihum, im Uhrzeigersinn oder in der ausgelosten Reihenfolge: entweder glauben und eine größere Zahl nennen, oder anzweifeln.' },
   { title: 'Challenge', text: 'Beim Zweifel muss die Person ihre Zahl in der Zeit belegen, also so viele passende Antworten nennen.' },
 ]
 
@@ -106,4 +116,5 @@ export const guideTime: string[] = [
 export const guideStorage: string[] = [
   'Gezogene Karten, die aktuelle Frage und eine laufende Zeit bleiben im Browser dieses Geräts gespeichert. Nach dem Schließen holt Fortsetzen alles zurück.',
   'Das gilt nur für diese Seite auf diesem Gerät. Ein anderes Handy sieht den Stand nicht.',
+  'Eingetragene Namen bleiben ebenfalls nur hier gespeichert, bis ihr sie entfernt.',
 ]

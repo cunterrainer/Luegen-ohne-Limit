@@ -1,6 +1,6 @@
 # Lügen ohne Limit
 
-A phone companion for the party game. One shared iPhone shows a question card, a difficulty, and a challenge countdown. It does not keep players, names, or scores.
+A phone companion for the party game. One shared iPhone shows a question card, a difficulty, and a challenge countdown. Names are optional and only used for a random bidding order. It does not keep scores.
 
 ## Requirements
 
@@ -27,6 +27,7 @@ mise exec -- npm run preview
 - Difficulties are Einfach, Mittel, and Schwer. A digital die maps 1–2, 3–4, and 5–6. A physical die is handled by tapping the resulting color. Direct choice is always on the same screen.
 - A drawn card is used immediately. Leaving the round does not put it back. An empty difficulty does not recycle and does not block the others.
 - The challenge timer uses the spoken answer count: 1–14 answers get 60 seconds, 15 or more get 120 seconds. It starts only from **Start**. **Pause**, **Weiter**, and **Zurücksetzen** are on that screen. Reset does not draw a new card.
+- **Namen eintragen** is optional. With three or more names, tap who drew the first card: that person starts and the app shuffles the rest. After that the next person clockwise is set automatically; tapping a name picks someone else and **Rückgängig** reverts that, and **Nächste Karte** keeps the same starter. The order stays fixed for that card, and the same person does not follow the same starter twice in a row. Names are stored on the device and survive a new game.
 - The app does not decide whether the round scored.
 
 The deck is the approved 150 German questions in `src/data/catalog.de.txt`, 50 per difficulty. Do not edit the wording as part of unrelated work. `src/data/catalog.en.txt` holds the same cards in English, in the same order, so a saved game keeps its card when the language changes.

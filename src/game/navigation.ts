@@ -1,6 +1,6 @@
 import type { GameState } from '../domain/types'
 
-export type ScreenName = 'home' | 'settings' | 'difficulty' | 'question' | 'timer' | 'empty' | 'instructions'
+export type ScreenName = 'home' | 'settings' | 'players' | 'difficulty' | 'question' | 'timer' | 'empty' | 'instructions'
 
 export function continueScreen(game: GameState): ScreenName {
   const timerNeedsAttention =
