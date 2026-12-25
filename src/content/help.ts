@@ -7,8 +7,6 @@ export type HelpBlock = {
   paragraphs: string[]
 }
 
-export const GUIDE_SOURCE = 'https://luegen-ohne-limit.de/pages/spielanleitung'
-
 export const pageHelp: Record<HelpId, HelpBlock> = {
   home: {
     title: 'Dieses Telefon',
