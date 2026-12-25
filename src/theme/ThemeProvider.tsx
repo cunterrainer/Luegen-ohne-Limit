@@ -55,9 +55,9 @@ export function useTheme(): ThemeContextValue {
 }
 
 const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; hint: string }> = [
-  { value: 'system', label: 'Automatisch', hint: 'Folgt diesem iPhone' },
-  { value: 'light', label: 'Hell', hint: 'Warmes Papier' },
-  { value: 'dark', label: 'Dunkel', hint: 'Warmes Dunkel' },
+  { value: 'system', label: 'Automatisch', hint: 'Wie die Einstellung am iPhone' },
+  { value: 'light', label: 'Hell', hint: 'Helles Papier' },
+  { value: 'dark', label: 'Dunkel', hint: 'Dunkles Grau' },
 ]
 
 export function ThemeSelector() {
@@ -68,7 +68,7 @@ export function ThemeSelector() {
     <fieldset className="grid gap-3">
       <legend className="font-display text-3xl leading-none">Darstellung</legend>
       <p className="text-sm leading-relaxed text-muted">
-        {preference === 'system' ? `Automatisch ist gerade ${resolvedLabel}.` : 'Die Wahl bleibt auf diesem Gerät gespeichert.'}
+        {preference === 'system' ? `Gerade ist es ${resolvedLabel}.` : 'Deine Wahl bleibt auf diesem Gerät gespeichert.'}
       </p>
       <div role="radiogroup" aria-label="Darstellung" className="grid gap-3">
         {THEME_OPTIONS.map((option) => {

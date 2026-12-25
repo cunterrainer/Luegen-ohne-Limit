@@ -24,10 +24,10 @@ export function QuestionScreen({ question, remaining, onChallenge, onDifficulty,
     <div className="flex flex-1 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onHome}>
-          Zur Übersicht
+          Zur Startseite
         </button>
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onDifficulty}>
-          Zurück zur Auswahl
+          Zur Stufenauswahl
         </button>
       </div>
       <motion.article
@@ -38,11 +38,13 @@ export function QuestionScreen({ question, remaining, onChallenge, onDifficulty,
       >
         <p className="text-sm font-semibold tracking-[0.14em] uppercase">{DIFFICULTY_LABEL[question.difficulty]}</p>
         <h1 className="mt-4 font-display text-[clamp(1.7rem,7vw,2.35rem)] leading-snug">{question.text}</h1>
-        <p className="mt-auto pt-8 text-sm font-semibold">Noch {remaining} {remaining === 1 ? 'Karte' : 'Karten'} in dieser Stufe</p>
+        <p className="mt-auto pt-8 text-sm font-semibold">
+          {remaining} {remaining === 1 ? 'Karte' : 'Karten'} übrig in dieser Stufe
+        </p>
       </motion.article>
       <div className="mt-auto grid gap-3 pt-5">
         <button type="button" className={solidButtonClass} onClick={onChallenge}>
-          Herausforderung
+          Zur Herausforderung
         </button>
       </div>
     </div>

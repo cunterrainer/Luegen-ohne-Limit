@@ -40,7 +40,7 @@ export function InfoSheet({
         ))}
         {onOpenGuide ? (
           <button type="button" className={solidButtonClass} onClick={onOpenGuide}>
-            Ganze Anleitung
+            Zur ganzen Anleitung
           </button>
         ) : null}
         <button ref={closeRef} type="button" className={quietButtonClass} onClick={onClose}>

@@ -141,9 +141,9 @@ export function App() {
 
       {confirming ? (
         <ConfirmDialog
-          title="Neues Spiel?"
-          body="Alle gezogenen Karten, die aktuelle Frage und die laufende Zeit werden gelöscht."
-          confirmLabel="Neues Spiel"
+          title="Neues Spiel starten?"
+          body="Alle gezogenen Karten kommen zurück in den Stapel. Die aktuelle Frage und die laufende Zeit gehen verloren."
+          confirmLabel="Ja, neu starten"
           onConfirm={beginNewGame}
           onCancel={() => setConfirming(false)}
         />
@@ -167,7 +167,7 @@ function Frame({ children, onInfo }: { children: ReactNode; onInfo: () => void }
       <div className="mb-3 flex justify-end">
         <button
           type="button"
-          aria-label="Info zu dieser Seite"
+          aria-label="Hinweise zu dieser Seite"
           className="flex h-11 w-11 items-center justify-center rounded-full border border-line font-display text-xl leading-none"
           onClick={onInfo}
         >

@@ -95,9 +95,9 @@ export function TimerScreen({
       <p className="mt-3 text-base leading-relaxed">{question.text}</p>
 
       {idle ? (
-        <div className="mt-6 grid grid-cols-2 gap-3" role="group" aria-label="Dauer">
-          <DurationButton selected={shortSelected} label="1–14" detail="60 Sekunden" onClick={() => onAnswerCount(SHORT_COUNT)} />
-          <DurationButton selected={longSelected} label="15+" detail="120 Sekunden" onClick={() => onAnswerCount(LONG_COUNT)} />
+        <div className="mt-6 grid grid-cols-2 gap-3" role="group" aria-label="Zeit wählen">
+          <DurationButton selected={shortSelected} label="1 bis 14" detail="60 Sekunden" onClick={() => onAnswerCount(SHORT_COUNT)} />
+          <DurationButton selected={longSelected} label="15 oder mehr" detail="120 Sekunden" onClick={() => onAnswerCount(LONG_COUNT)} />
         </div>
       ) : null}
 
@@ -106,7 +106,7 @@ export function TimerScreen({
         role={urgent || finished ? 'alert' : 'status'}
         aria-live={urgent || finished ? 'assertive' : 'polite'}
       >
-        {urgent ? <p className="text-sm font-semibold tracking-[0.14em] uppercase">Letzte {secondsLeft} Sekunden</p> : null}
+        {urgent ? <p className="text-sm font-semibold tracking-[0.14em] uppercase">Noch {secondsLeft} Sekunden</p> : null}
         {finished ? <p className="font-display text-5xl leading-none">Zeit ist um</p> : null}
         <p className={`font-display tabular-nums leading-none ${finished ? 'mt-3 text-6xl' : 'text-7xl'}`}>{clock ?? '–:––'}</p>
       </div>
@@ -114,7 +114,7 @@ export function TimerScreen({
       <div className="mt-auto grid gap-3 pt-6">
         {running || paused || finished ? (
           <button type="button" className={solidButtonClass} onClick={onContinue}>
-            Weiter
+            Runde beenden
           </button>
         ) : null}
         {idle ? (
@@ -129,7 +129,7 @@ export function TimerScreen({
         ) : null}
         {paused ? (
           <button type="button" className={quietButtonClass} onClick={onResume}>
-            Fortsetzen
+            Weiter
           </button>
         ) : null}
         {idle || running || paused ? (

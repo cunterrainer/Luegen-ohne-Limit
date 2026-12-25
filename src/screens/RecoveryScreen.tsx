@@ -16,12 +16,12 @@ export function RecoveryScreen({
           Einstellungen
         </button>
       </div>
-      <h1 className="mt-8 font-display text-5xl leading-[0.95]">Spielstand unlesbar</h1>
+      <h1 className="mt-8 font-display text-5xl leading-[0.95]">Spielstand nicht lesbar</h1>
       <p className="mt-4 text-lg leading-relaxed">
         {reason === 'unsupported-version'
-          ? 'Der gespeicherte Spielstand kommt aus einer Version, die diese App nicht öffnen kann.'
+          ? 'Der gespeicherte Spielstand stammt aus einer neueren Version der App.'
           : 'Der gespeicherte Spielstand ist beschädigt.'}{' '}
-        Er bleibt liegen, bis du ein neues Spiel startest.
+        Er bleibt erhalten, bis du ein neues Spiel startest.
       </p>
       <div className="mt-auto pt-10">
         <button type="button" className={solidButtonClass} onClick={onNewGame}>

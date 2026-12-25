@@ -13,7 +13,7 @@ export function TimerChip({ deadlineAt, onOpen }: { deadlineAt: number | null; o
 
   const remaining = running ? Math.max(0, deadlineAt - now) : 0
   const urgent = running && remaining <= 10_000
-  const label = !running ? 'Zeit ist um' : urgent ? 'Letzte 10 Sekunden' : 'Herausforderung läuft'
+  const label = !running ? 'Zeit ist um' : urgent ? 'Die letzten Sekunden' : 'Zeit läuft'
 
   return (
     <button

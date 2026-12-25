@@ -79,14 +79,14 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
     <div className="flex flex-1 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onBack}>
-          Zurück zur Übersicht
+          Zur Startseite
         </button>
         <button type="button" className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-semibold" onClick={onSettings}>
           Einstellungen
         </button>
       </div>
       <h1 className="mt-5 font-display text-4xl leading-none">Stufe wählen</h1>
-      <p className="mt-3 text-base leading-relaxed text-muted">Echter Würfel: würfle neben dem Telefon und tippe die Stufe an. Oder wähle direkt.</p>
+      <p className="mt-3 text-base leading-relaxed text-muted">Würfle mit einem echten Würfel und tippe die Stufe an, oder wähle direkt.</p>
       <div className="mt-5 grid gap-3">
         {DIFFICULTIES.map((difficulty) => {
           const remaining = remainingQuestions(game, difficulty).length
@@ -100,7 +100,7 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
             >
               <span className="block font-display text-3xl leading-none">{DIFFICULTY_LABEL[difficulty]}</span>
               <span className="mt-2 block text-sm font-semibold">
-                Noch {remaining} {remaining === 1 ? 'Karte' : 'Karten'}
+                {remaining} {remaining === 1 ? 'Karte' : 'Karten'} übrig
                 {rolled ? ' · gewürfelt' : ''}
               </span>
             </button>
@@ -113,7 +113,7 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
             <DieFace face={displayFace} />
           </motion.div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Digital</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Am Telefon</p>
             <p className="mt-1 font-display text-3xl leading-none" aria-live="polite">
               {result ? `${result.face} · ${DIFFICULTY_LABEL[result.difficulty]}` : rolling ? '…' : 'Würfel'}
             </p>
@@ -121,7 +121,7 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
         </div>
         <div className="mt-4 grid gap-3">
           <button type="button" className={solidButtonClass} onClick={roll} disabled={rolling}>
-            {rolling ? 'Der Würfel rollt' : 'Digital würfeln'}
+            {rolling ? 'Der Würfel rollt …' : 'Würfeln'}
           </button>
           {result ? (
             <button type="button" className={`min-h-14 rounded-2xl px-4 text-lg font-semibold ${CARD_CLASS[result.difficulty]}`} onClick={() => choose(result.difficulty)}>

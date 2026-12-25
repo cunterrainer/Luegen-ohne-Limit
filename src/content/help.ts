@@ -9,63 +9,63 @@ export type HelpBlock = {
 
 export const pageHelp: Record<HelpId, HelpBlock> = {
   home: {
-    title: 'Dieses Telefon',
+    title: 'Startseite',
     paragraphs: [
-      'Ein Gerät wird herumgereicht. Diese App zeigt Karte, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
-      'Fortsetzen holt das laufende Spiel zurück. Neues Spiel leert die gezogenen Karten, fragt aber vorher nach.',
-      'Der Spielstand liegt im Browser dieses Geräts, nur für diese Seite. Es gibt kein Konto und keinen Server.',
+      'Die App begleitet ein Spiel auf einem Telefon. Sie zeigt Frage, Würfel und Zeit. Namen und Punkte schreibt ihr selbst auf.',
+      'Mit Fortsetzen geht es dort weiter, wo ihr aufgehört habt. Neues Spiel setzt alle Karten zurück, fragt vorher aber nach.',
+      'Der Spielstand bleibt in diesem Browser auf diesem Gerät. Es gibt kein Konto und keinen Server.',
     ],
   },
   settings: {
     title: 'Einstellungen',
     paragraphs: [
-      'Hell, Dunkel oder Automatisch gilt nur auf diesem Gerät und bleibt nach dem Schließen erhalten.',
-      'Neues Spiel legt alle Karten zurück. Der bisherige Stapel ist danach weg.',
-      'Die Darstellung ändert nichts an den schon gezogenen Karten.',
+      'Die Darstellung wählst du hier. Die Einstellung bleibt auf diesem Gerät erhalten.',
+      'Neues Spiel setzt alle gezogenen Karten zurück. Den bisherigen Stapel gibt es danach nicht mehr.',
+      'Die Darstellung ändert nichts an den Karten, die schon gezogen sind.',
     ],
   },
   difficulty: {
     title: 'Würfel und Stufe',
     paragraphs: [
-      'In dieser App gilt: 1 und 2 sind Einfach, 3 und 4 Mittel, 5 und 6 Schwer. Einfach gibt 1 Punkt, Mittel 2, Schwer 3. Digital würfeln oder die Stufe selbst antippen.',
-      'Am Tisch fängt die jüngste Person an. Danach geht es im Uhrzeigersinn weiter.',
-      'Eine gezogene Karte ist sofort verbraucht, auch wenn ihr die Runde abbrecht.',
+      'Eine 1 oder 2 ergibt Einfach (1 Punkt), 3 oder 4 Mittel (2 Punkte), 5 oder 6 Schwer (3 Punkte).',
+      'Du kannst am Telefon würfeln oder einen echten Würfel nehmen und die Stufe selbst antippen.',
+      'Die Person, die am jüngsten ist, fängt an. Danach geht es im Uhrzeigersinn weiter.',
     ],
   },
   question: {
     title: 'Die Frage',
     paragraphs: [
-      'Die Frage laut vorlesen. Jemand nennt eine Zahl auf dem Zahlenboard, ehrlich oder als Bluff.',
-      'Die nächste Person glaubt das und muss höher bieten, oder sie zweifelt an.',
-      'Erst beim Zweifel kommt die Herausforderung. Zurück zur Auswahl würfelt neu, die Karte bleibt weg.',
+      'Lies die Frage laut vor. Dann nennt jemand eine Zahl auf dem Zahlenboard, ehrlich oder als Bluff.',
+      'Die nächste Person glaubt die Zahl und bietet höher, oder sie zweifelt.',
+      'Erst beim Zweifel geht es zur Herausforderung. Gezogene Karten bleiben gezogen, auch wenn ihr die Runde abbrecht.',
     ],
   },
   timer: {
     title: 'Die Zeit',
     paragraphs: [
-      '1–14 Antworten sind eine Minute, ab 15 sind es zwei. Die Zeit läuft erst nach Start.',
-      'Ab zehn Sekunden pulsiert die Uhr. Ein Ton kommt in den letzten fünf Sekunden und bei Zeit ist um.',
-      'Weiter beendet die Runde und geht zurück zu Würfel und Stufe. Wer die Antworten schafft, bekommt die Punkte der Stufe: 1, 2 oder 3. Sonst die Person, die gezweifelt hat.',
+      'Bei 1 bis 14 Antworten habt ihr eine Minute, bei 15 oder mehr zwei. Die Zeit läuft erst, wenn du Start drückst.',
+      'In den letzten zehn Sekunden blinkt die Anzeige rot. In den letzten fünf Sekunden gibt es einen Ton, und wenn die Zeit um ist, noch einen.',
+      'Runde beenden bringt euch zurück zu Würfel und Stufe. Schafft die Person die Antworten, bekommt sie die Punkte der Stufe. Sonst bekommt die Person, die gezweifelt hat, die Punkte.',
     ],
   },
   empty: {
     title: 'Stapel leer',
     paragraphs: [
-      'In dieser Stufe ist keine Karte mehr übrig. Die anderen Stufen sind davon nicht betroffen.',
-      'Es wird nicht neu gemischt. Nur ein neues Spiel legt alle Karten zurück.',
+      'In dieser Stufe sind alle Karten schon gezogen. Die anderen Stufen sind davon nicht betroffen.',
+      'Der Stapel wird nicht neu gemischt. Nur ein neues Spiel setzt die Karten zurück.',
     ],
   },
   instructions: {
-    title: 'Ganze Anleitung',
+    title: 'Anleitung',
     paragraphs: [
-      'Das ist die vollständige Anleitung. Das kleine i auf den anderen Seiten zeigt nur den Schritt, den ihr gerade spielt.',
+      'Hier steht die ganze Anleitung. Das kleine i auf den anderen Seiten erklärt nur die Stelle, an der du gerade bist.',
     ],
   },
   recovery: {
-    title: 'Spielstand unlesbar',
+    title: 'Spielstand nicht lesbar',
     paragraphs: [
-      'Der gespeicherte Stand in diesem Browser lässt sich nicht lesen. Er wird nicht von allein gelöscht.',
-      'Neues Spiel ersetzt ihn. Vorher ist davon nichts mehr benutzbar.',
+      'Der gespeicherte Spielstand in diesem Browser lässt sich nicht lesen. Die App löscht ihn nicht von selbst.',
+      'Mit Neues Spiel wird er ersetzt. Vorher lässt sich damit nichts mehr weiterspielen.',
     ],
   },
 }
@@ -75,46 +75,46 @@ export const fullGuide: Array<{ heading: string; paragraphs: string[] }> = [
     heading: 'Worum es geht',
     paragraphs: [
       'Ihr bietet darauf, wie viele Antworten ihr zu einer Frage nennen könnt. Wer mitbietet, muss höher gehen. Wer nicht glaubt, verlangt den Beweis.',
-      'Gut ab drei Personen, möglich mit mehr, auch in Teams. Gedacht ab 14 Jahren. Eine Partie dauert meist eine halbe bis anderthalb Stunden.',
+      'Ab drei Personen macht es Spaß, mit mehr geht es auch. Empfohlen ab 14 Jahren. Eine Partie dauert meist 30 bis 90 Minuten.',
     ],
   },
   {
     heading: 'Eine Runde',
     paragraphs: [
       'Die jüngste Person beginnt und würfelt. Die Zahl bestimmt die Stufe der Frage.',
-      'Die Karte wird laut vorgelesen. Alle Fragen laufen auf „Wie viele … kannst du nennen?“ hinaus.',
-      'Auf dem Zahlenboard trägt man eine Zahl ein. Wer nichts weiß, darf lügen.',
-      'Reihum, im Uhrzeigersinn: glauben und eine größere Zahl nennen, oder anzweifeln.',
-      'Beim Zweifel muss die Person davor so viele passende Antworten sagen, wie sie behauptet hat, bevor die Zeit um ist.',
+      'Die Frage wird laut vorgelesen. Sie fragt immer, wie viele Antworten jemand nennen kann.',
+      'Auf dem Zahlenboard trägt man eine Zahl ein. Wer keine Ahnung hat, darf auch lügen.',
+      'Reihum, im Uhrzeigersinn: entweder glauben und eine größere Zahl nennen, oder anzweifeln.',
+      'Beim Zweifel muss die Person ihre Zahl in der Zeit belegen, also so viele passende Antworten nennen.',
     ],
   },
   {
     heading: 'Würfel in dieser App',
     paragraphs: [
-      '1 und 2: Einfach. 3 und 4: Mittel. 5 und 6: Schwer.',
-      'Ihr könnt den Würfel hier drehen oder einen echten Würfel benutzen und die Stufe antippen.',
+      '1 und 2 sind Einfach, 3 und 4 Mittel, 5 und 6 Schwer.',
+      'Ihr könnt den Würfel in der App drehen oder einen echten Würfel nehmen und die Stufe antippen.',
     ],
   },
   {
     heading: 'Zeit',
     paragraphs: [
-      'Diese App ersetzt die Sanduhr. Bei 1 bis 14 Antworten läuft eine Minute, ab 15 Antworten zwei Minuten.',
-      'Start erst, wenn ihr bereit seid. Ab zehn Sekunden wird die Anzeige rot und pulsiert. Getönt wird erst in den letzten fünf Sekunden.',
-      'Weiter schickt euch zurück zu Würfel und Stufe. Die Karte bleibt gezogen.',
+      'Die App ersetzt die Sanduhr. Bei 1 bis 14 Antworten läuft eine Minute, bei 15 oder mehr zwei Minuten.',
+      'Start erst drücken, wenn alle bereit sind. Ab zehn Sekunden färbt sich die Anzeige rot und pulsiert. Den Ton hört man in den letzten fünf Sekunden.',
+      'Runde beenden bringt euch zurück zu Würfel und Stufe. Die Karte bleibt dabei verbraucht.',
     ],
   },
   {
     heading: 'Punkte',
     paragraphs: [
-      'Einfach ist 1 Punkt, Mittel 2 und Schwer 3.',
-      'Klappt der Beweis rechtzeitig, erhält die geforderte Person diese Punkte. Klappt er nicht, erhält sie die Person, die gezweifelt hat.',
-      'Gewonnen hat, wer zuerst 300 Punkte erreicht. Diese App rechnet nicht mit. Den Stand schreibt ihr selbst auf.',
+      'Einfach gibt 1 Punkt, Mittel 2 Punkte und Schwer 3 Punkte.',
+      'Schafft die gefragte Person die Antworten rechtzeitig, bekommt sie die Punkte. Schafft sie es nicht, bekommt die Person, die gezweifelt hat, die Punkte.',
+      'Gewonnen hat, wer zuerst 300 Punkte hat. Die App zählt nicht mit, den Stand schreibt ihr selbst auf.',
     ],
   },
   {
     heading: 'Speicher',
     paragraphs: [
-      'Gezogene Karten, die aktuelle Frage und eine laufende Zeit bleiben im Browser dieses Geräts. Nach dem Schließen reicht Fortsetzen.',
+      'Gezogene Karten, die aktuelle Frage und eine laufende Zeit bleiben im Browser dieses Geräts gespeichert. Nach dem Schließen holt Fortsetzen alles zurück.',
       'Das gilt nur für diese Seite auf diesem Gerät. Ein anderes Handy sieht den Stand nicht.',
     ],
   },

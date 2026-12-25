@@ -13,13 +13,13 @@ export function EmptyDeckScreen({
   return (
     <div className="flex flex-1 flex-col">
       <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">{DIFFICULTY_LABEL[difficulty]}</p>
-      <h1 className="mt-3 font-display text-5xl leading-[0.95]">Keine Karten mehr</h1>
+      <h1 className="mt-3 font-display text-5xl leading-[0.95]">Alles gezogen</h1>
       <p className="mt-4 text-lg leading-relaxed">
-        In {DIFFICULTY_LABEL[difficulty]} ist jede Karte schon gezogen. Die anderen Stufen bleiben unberührt. Karten werden nicht neu gemischt.
+        In {DIFFICULTY_LABEL[difficulty]} sind alle Karten schon gezogen. Andere Stufen sind davon nicht betroffen, und der Stapel wird nicht neu gemischt.
       </p>
       <div className="mt-auto grid gap-3 pt-10">
         <button type="button" className={solidButtonClass} onClick={onChooseDifficulty}>
-          Zurück zur Auswahl
+          Andere Stufe wählen
         </button>
         {onShowLastCard ? (
           <button type="button" className="min-h-14 w-full rounded-2xl border border-line px-4 text-lg font-semibold" onClick={onShowLastCard}>
