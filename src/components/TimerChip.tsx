@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { formatClock } from '../domain/timer'
+import { useLanguage } from '../i18n/LanguageProvider'
 
 export function TimerChip({ deadlineAt, onOpen }: { deadlineAt: number | null; onOpen: () => void }) {
+  const { t } = useLanguage()
   const [now, setNow] = useState(() => Date.now())
   const running = deadlineAt != null
 
@@ -13,7 +15,7 @@ export function TimerChip({ deadlineAt, onOpen }: { deadlineAt: number | null; o
 
   const remaining = running ? Math.max(0, deadlineAt - now) : 0
   const urgent = running && remaining <= 10_000
-  const label = !running ? 'Zeit ist um' : urgent ? 'Die letzten Sekunden' : 'Zeit läuft'
+  const label = !running ? t.timeUp : urgent ? t.lastSeconds : t.timeRunning
 
   return (
     <button

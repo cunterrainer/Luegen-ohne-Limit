@@ -1,8 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { quietButtonClass, solidButtonClass } from '../components/buttons'
-import { DIFFICULTY_LABEL, type Question, type TimerState } from '../domain/types'
+import type { Question, TimerState } from '../domain/types'
 import { LONG_CHALLENGE_MS, SHORT_CHALLENGE_MS, displayedRemaining, formatClock } from '../domain/timer'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { cueForSecond, cueLastSeconds, cueTimeUp, unlockTimerCue } from '../pwa/cues'
 import { pulse } from '../pwa/haptics'
 
@@ -32,6 +33,7 @@ export function TimerScreen({
   onReset,
   onContinue,
 }: TimerScreenProps) {
+  const { t } = useLanguage()
   const [tick, setTick] = useState(0)
   const [namedCount, setNamedCount] = useState(0)
   const reduce = useReducedMotion() === true
@@ -98,16 +100,16 @@ export function TimerScreen({
   return (
     <div className="flex flex-1 flex-col">
       <button type="button" className="min-h-11 self-start rounded-full px-1 text-base font-semibold" onClick={onBack}>
-        Zurück zur Karte
+        {t.timer.backToCard}
       </button>
-      <p className="mt-4 text-sm font-semibold tracking-[0.14em] text-muted uppercase">{DIFFICULTY_LABEL[question.difficulty]}</p>
-      <h1 className="mt-2 font-display text-4xl leading-none">Challenge</h1>
+      <p className="mt-4 text-sm font-semibold tracking-[0.14em] text-muted uppercase">{t.difficulty[question.difficulty]}</p>
+      <h1 className="mt-2 font-display text-4xl leading-none">{t.timer.title}</h1>
       <p className="mt-3 text-base leading-relaxed">{question.text}</p>
 
       {idle ? (
-        <div className="mt-6 grid grid-cols-2 gap-3" role="group" aria-label="Zeit wählen">
-          <DurationButton selected={shortSelected} label="1 bis 14" detail="60 Sekunden" onClick={() => onAnswerCount(SHORT_COUNT)} />
-          <DurationButton selected={longSelected} label="15+" detail="120 Sekunden" onClick={() => onAnswerCount(LONG_COUNT)} />
+        <div className="mt-6 grid grid-cols-2 gap-3" role="group" aria-label={t.timer.chooseTime}>
+          <DurationButton selected={shortSelected} label={t.timer.shortRange} detail={t.timer.seconds(60)} onClick={() => onAnswerCount(SHORT_COUNT)} />
+          <DurationButton selected={longSelected} label="15+" detail={t.timer.seconds(120)} onClick={() => onAnswerCount(LONG_COUNT)} />
         </div>
       ) : null}
 
@@ -118,11 +120,11 @@ export function TimerScreen({
       >
         {timer.durationMs != null ? (
           <p className="text-sm font-semibold tracking-[0.14em] uppercase">
-            {shortSelected ? '1 bis 14 · 60 Sekunden' : '15+ · 120 Sekunden'}
+            {shortSelected ? `${t.timer.shortRange} · ${t.timer.seconds(60)}` : `15+ · ${t.timer.seconds(120)}`}
           </p>
         ) : null}
-        {urgent ? <p className="mt-1 text-sm font-semibold tracking-[0.14em] uppercase">Noch {secondsLeft} Sekunden</p> : null}
-        {finished ? <p className="font-display text-5xl leading-none">Zeit ist um</p> : null}
+        {secondsLeft != null && urgent ? <p className="mt-1 text-sm font-semibold tracking-[0.14em] uppercase">{t.timer.secondsLeft(secondsLeft)}</p> : null}
+        {finished ? <p className="font-display text-5xl leading-none">{t.timeUp}</p> : null}
         <p className={`font-display tabular-nums leading-none ${finished ? 'mt-3 text-6xl' : 'text-7xl'}`}>{clock ?? '–:––'}</p>
       </div>
 
@@ -131,7 +133,7 @@ export function TimerScreen({
           <motion.button
             type="button"
             disabled={!canCount}
-            aria-label={`Antworten, aktuell ${namedCount}`}
+            aria-label={t.timer.answersNow(namedCount)}
             whileTap={reduce ? undefined : { scale: 0.97 }}
             onClick={() => {
               pulse(12)
@@ -139,7 +141,7 @@ export function TimerScreen({
             }}
             className="flex min-h-44 flex-1 flex-col items-center justify-center gap-1 rounded-[2rem] bg-fg px-6 py-4 text-center text-bg shadow-[0_12px_28px_rgba(32,33,36,0.2)] disabled:opacity-60"
           >
-            <span className="text-sm font-semibold tracking-[0.2em] uppercase opacity-80">Antworten</span>
+            <span className="text-sm font-semibold tracking-[0.2em] uppercase opacity-80">{t.timer.answers}</span>
             <motion.span
               key={namedCount}
               initial={reduce || namedCount === 0 ? false : { scale: 1.4 }}
@@ -149,7 +151,7 @@ export function TimerScreen({
             >
               {namedCount}
             </motion.span>
-            <span className="text-sm font-semibold opacity-70">Tippen zählt +1</span>
+            <span className="text-sm font-semibold opacity-70">{t.timer.tapHint}</span>
           </motion.button>
           {namedCount > 0 && canCount ? (
             <button
@@ -157,7 +159,7 @@ export function TimerScreen({
               className="min-h-11 self-start rounded-full px-2 text-sm font-semibold text-muted"
               onClick={() => setNamedCount(0)}
             >
-              Zähler zurücksetzen
+              {t.timer.resetCounter}
             </button>
           ) : null}
         </div>
@@ -166,27 +168,27 @@ export function TimerScreen({
       <div className="mt-auto grid gap-3 pt-6">
         {running || paused || finished ? (
           <button type="button" className={solidButtonClass} onClick={onContinue}>
-            Weiter
+            {t.timer.next}
           </button>
         ) : null}
         {idle ? (
           <button type="button" className={solidButtonClass} onClick={start} disabled={!ready}>
-            Start
+            {t.timer.start}
           </button>
         ) : null}
         {running ? (
           <button type="button" className={quietButtonClass} onClick={onPause}>
-            Pause
+            {t.timer.pause}
           </button>
         ) : null}
         {paused ? (
           <button type="button" className={quietButtonClass} onClick={onResume}>
-            Weiter
+            {t.timer.resume}
           </button>
         ) : null}
         {idle || running || paused ? (
           <button type="button" className={quietButtonClass} onClick={onReset} disabled={timer.answerCount == null}>
-            Zurücksetzen
+            {t.timer.reset}
           </button>
         ) : null}
       </div>

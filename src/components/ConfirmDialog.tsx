@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { useLanguage } from '../i18n/LanguageProvider'
 
 type ConfirmDialogProps = {
   title: string
@@ -9,6 +10,7 @@ type ConfirmDialogProps = {
 }
 
 export function ConfirmDialog({ title, body, confirmLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+  const { t } = useLanguage()
   const titleId = useId()
   const cancelRef = useRef<HTMLButtonElement>(null)
 
@@ -41,7 +43,7 @@ export function ConfirmDialog({ title, body, confirmLabel, onConfirm, onCancel }
             className="min-h-14 rounded-2xl border border-line px-4 text-lg font-semibold"
             onClick={onCancel}
           >
-            Abbrechen
+            {t.cancel}
           </button>
         </div>
       </div>

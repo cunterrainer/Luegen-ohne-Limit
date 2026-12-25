@@ -29,7 +29,11 @@ mise exec -- npm run preview
 - The challenge timer uses the spoken answer count: 1–14 answers get 60 seconds, 15 or more get 120 seconds. It starts only from **Start**. **Pause**, **Weiter**, and **Zurücksetzen** are on that screen. Reset does not draw a new card.
 - The app does not decide whether the round scored.
 
-The deck is the approved 150 German questions in `src/data/catalog.de.txt`, 50 per difficulty. Do not edit the wording as part of unrelated work.
+The deck is the approved 150 German questions in `src/data/catalog.de.txt`, 50 per difficulty. Do not edit the wording as part of unrelated work. `src/data/catalog.en.txt` holds the same cards in English, in the same order, so a saved game keeps its card when the language changes.
+
+## Language
+
+Einstellungen offers Deutsch and English. German is the default, whatever the phone's language is. The choice is stored on the device and covers the interface, the guide, and the questions. The installed app's name stays German.
 
 ## Theme
 

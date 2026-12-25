@@ -1,6 +1,8 @@
 # Lügen ohne Limit
 
-The interface copy is German. Question text in `src/data/catalog.de.txt` is approved wording: do not rewrite, translate, or invent cards.
+The interface copy is German by default and also available in English. Keep both languages complete: `src/i18n/messages.ts`, `src/content/help.de.ts`, and `src/content/help.en.ts`.
+
+Question text in `src/data/catalog.de.txt` is approved wording: do not rewrite or invent cards. `src/data/catalog.en.txt` is its translation, line by line in the same order, because card ids are positional. Do not reorder one file without the other.
 
 The app is one shared phone. It has no players, accounts, scores, or network API. Do not add those.
 

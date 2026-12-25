@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { InfoSheet } from './components/InfoSheet'
-import { pageHelp, type HelpId } from './content/help'
+import { helpContent, type HelpId } from './content/help'
 import { TimerChip } from './components/TimerChip'
 import { questionById } from './data/questions'
 import { useGame } from './game/GameProvider'
 import { continueScreen, type ScreenName } from './game/navigation'
+import { useLanguage } from './i18n/LanguageProvider'
 import { remainingQuestions } from './domain/deck'
 import type { Difficulty } from './domain/types'
 import { DifficultyScreen } from './screens/DifficultyScreen'
@@ -20,6 +21,7 @@ import { UpdatePrompt } from './pwa/UpdatePrompt'
 import { useSwipeBack } from './pwa/useSwipeBack'
 
 export function App() {
+  const { language, t } = useLanguage()
   const gameApi = useGame()
   const { hydrated, game, storageProblem, persistFailed, progress, startNewGame, draw } = gameApi
   const [screen, setScreen] = useState<ScreenName>('home')
@@ -28,7 +30,7 @@ export function App() {
   const [confirming, setConfirming] = useState(false)
   const [emptyDifficulty, setEmptyDifficulty] = useState<Difficulty>('easy')
 
-  const question = questionById(game?.currentQuestionId)
+  const question = questionById(game?.currentQuestionId, language)
   const visibleScreen: ScreenName = (screen === 'question' || screen === 'timer') && !question ? 'difficulty' : screen
 
   const backTarget: (() => void) | null = (() => {
@@ -53,7 +55,7 @@ export function App() {
   if (!hydrated) {
     return (
       <Frame onInfo={() => setInfoOpen(true)}>
-        <p className="mt-16 text-lg">Wird geladen…</p>
+        <p className="mt-16 text-lg">{t.loading}</p>
       </Frame>
     )
   }
@@ -83,7 +85,7 @@ export function App() {
   }
 
   const helpId: HelpId = storageProblem && visibleScreen === 'home' ? 'recovery' : visibleScreen
-  const help = pageHelp[helpId]
+  const help = helpContent[language].pageHelp[helpId]
 
   function openGuide() {
     if (visibleScreen !== 'instructions') setGuideReturn(visibleScreen)
@@ -163,9 +165,9 @@ export function App() {
 
       {confirming ? (
         <ConfirmDialog
-          title="Neues Spiel starten?"
-          body="Alle gezogenen Karten kommen zurück in den Stapel. Die aktuelle Frage und die laufende Zeit gehen verloren."
-          confirmLabel="Ja, neu starten"
+          title={t.confirmNewGame.title}
+          body={t.confirmNewGame.body}
+          confirmLabel={t.confirmNewGame.confirm}
           onConfirm={beginNewGame}
           onCancel={() => setConfirming(false)}
         />
@@ -184,12 +186,13 @@ export function App() {
 }
 
 function Frame({ children, onInfo }: { children: ReactNode; onInfo: () => void }) {
+  const { t } = useLanguage()
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="mb-3 flex justify-end">
         <button
           type="button"
-          aria-label="Hinweise zu dieser Seite"
+          aria-label={t.pageNotes}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-line font-display text-xl leading-none"
           onClick={onInfo}
         >

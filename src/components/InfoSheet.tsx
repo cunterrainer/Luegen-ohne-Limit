@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { quietButtonClass, solidButtonClass } from './buttons'
 
 export function InfoSheet({
@@ -12,6 +13,7 @@ export function InfoSheet({
   onClose: () => void
   onOpenGuide: (() => void) | null
 }) {
+  const { t } = useLanguage()
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -40,11 +42,11 @@ export function InfoSheet({
         ))}
         {onOpenGuide ? (
           <button type="button" className={solidButtonClass} onClick={onOpenGuide}>
-            Zur ganzen Anleitung
+            {t.fullGuide}
           </button>
         ) : null}
         <button ref={closeRef} type="button" className={quietButtonClass} onClick={onClose}>
-          Schließen
+          {t.close}
         </button>
       </div>
     </div>

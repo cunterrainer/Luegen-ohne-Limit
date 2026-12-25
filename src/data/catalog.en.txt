@@ -1,0 +1,153 @@
+[easy]
+How many countries can you name?
+How many German cities can you name?
+How many animals can you name?
+How many sea animals can you name?
+How many zoo animals can you name?
+How many farm animals can you name?
+How many pets can you name?
+How many dog breeds can you name?
+How many insects can you name?
+How many fruits can you name?
+How many vegetables can you name?
+How many Italian dishes can you name?
+How many pizza toppings can you name?
+How many ice cream flavors can you name?
+How many sweets can you name?
+How many fast food chains can you name?
+How many non-alcoholic drinks can you name?
+How many herbs and spices can you name?
+How many car brands can you name?
+How many clothing brands can you name?
+How many supermarket chains can you name?
+How many phone apps can you name?
+How many sports can you name?
+How many ball sports can you name?
+How many soccer clubs can you name?
+How many soccer players can you name?
+How many musical instruments can you name?
+How many singers can you name?
+How many bands can you name?
+How many actors can you name?
+How many movies can you name?
+How many TV series can you name?
+How many Disney movies can you name?
+How many superheroes can you name?
+How many video games can you name?
+How many hobbies can you name?
+How many TV channels can you name?
+How many jobs can you name?
+How many school subjects can you name?
+How many body parts can you name?
+How many colors can you name?
+How many pieces of furniture can you name?
+How many items of clothing can you name?
+How many tools can you name?
+How many electrical household appliances can you name?
+How many vehicles can you name?
+How many languages can you name?
+How many flowers can you name?
+How many types of birds can you name?
+How many German federal states can you name?
+[medium]
+How many countries in Africa can you name?
+How many countries in Asia can you name?
+How many countries in South America can you name?
+How many countries where English is an official language can you name?
+How many European capitals can you name?
+How many cities in the USA can you name?
+How many comic book characters can you name?
+How many children's books can you name?
+How many rivers can you name?
+How many tourist attractions can you name?
+How many Asian dishes can you name?
+How many Mexican dishes can you name?
+How many types of pasta can you name?
+How many types of cheese can you name?
+How many types of bread can you name?
+How many cakes and tarts can you name?
+How many cocktails can you name?
+How many beer brands can you name?
+How many chocolate brands can you name?
+How many types of fish can you name?
+How many predators can you name?
+How many fairy tales can you name?
+How many Christmas songs can you name?
+How many dance styles can you name?
+How many music genres can you name?
+How many superhero movies can you name?
+How many horror movies can you name?
+How many animated movies can you name?
+How many movie series can you name?
+How many cartoon series can you name?
+How many Harry Potter characters can you name?
+How many Star Wars characters can you name?
+How many characters from “The Simpsons” can you name?
+How many metals can you name?
+How many reality TV shows can you name?
+How many car models can you name?
+How many airlines can you name?
+How many luxury brands can you name?
+How many sports brands can you name?
+How many electronics brands can you name?
+How many politicians can you name?
+How many countries that use the euro can you name?
+How many winter sports can you name?
+How many martial arts can you name?
+How many US presidents can you name?
+How many types of trees can you name?
+How many historical figures can you name?
+How many countries on the Mediterranean Sea can you name?
+How many seas and oceans can you name?
+How many capital cities worldwide can you name?
+[hard]
+How many African capitals can you name?
+How many Asian capitals can you name?
+How many US states can you name?
+How many soccer coaches can you name?
+How many countries where Spanish is an official language can you name?
+How many countries where Arabic is an official language can you name?
+How many countries that have won the men's soccer World Cup can you name?
+How many countries that have hosted the Olympic Games can you name?
+How many movie directors can you name?
+How many mountain ranges can you name?
+How many Beatles songs can you name?
+How many perfume brands can you name?
+How many French dishes can you name?
+How many Spanish dishes can you name?
+How many Japanese dishes can you name?
+How many types of mushrooms can you name?
+How many gemstones can you name?
+How many countries that have hosted the men's soccer World Cup can you name?
+How many chemical elements can you name?
+How many bones in the human body can you name?
+How many internal organs can you name?
+How many types of dinosaurs can you name?
+How many reptiles can you name?
+How many rodents can you name?
+How many German chancellors can you name?
+How many Greek gods and goddesses can you name?
+How many figures from the Bible can you name?
+How many painters can you name?
+How many scientists can you name?
+How many writers can you name?
+How many classical composers can you name?
+How many novels can you name?
+How many musicals can you name?
+How many James Bond movies can you name?
+How many movies with Leonardo DiCaprio can you name?
+How many movies from the 1990s can you name?
+How many movie villains can you name?
+How many characters from “The Lord of the Rings” can you name?
+How many Michael Jackson songs can you name?
+How many songs from the 1980s can you name?
+How many bands from the 1970s can you name?
+How many rappers can you name?
+How many Pokémon can you name?
+How many past or present Formula 1 drivers can you name?
+How many tennis players can you name?
+How many countries where people drive on the left can you name?
+How many countries with more than 100 million inhabitants can you name?
+How many currencies can you name?
+How many island countries can you name?
+How many TV presenters can you name?

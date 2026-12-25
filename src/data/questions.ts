@@ -1,5 +1,6 @@
-import catalogSource from './catalog.de.txt?raw'
-import { DIFFICULTIES, type Difficulty, type Question } from '../domain/types'
+import germanSource from './catalog.de.txt?raw'
+import englishSource from './catalog.en.txt?raw'
+import { DIFFICULTIES, type Difficulty, type Language, type Question } from '../domain/types'
 
 const HEADER: Record<string, Difficulty> = {
   '[easy]': 'easy',
@@ -35,20 +36,39 @@ export function parseCatalog(source: string): Question[] {
   return questions
 }
 
-export const questions: readonly Question[] = parseCatalog(catalogSource)
+// Ids are positional, so line N of a deck must be the same card in every language.
+const catalogs: Record<Language, readonly Question[]> = {
+  de: parseCatalog(germanSource),
+  en: parseCatalog(englishSource),
+}
 
-const byId = new Map(questions.map((question) => [question.id, question]))
+const WORDING: Record<Language, { start: string; end: string }> = {
+  de: { start: 'Wie viele ', end: ' kannst du nennen?' },
+  en: { start: 'How many ', end: ' can you name?' },
+}
 
-export function questionById(id: string | null | undefined): Question | undefined {
+export const questions = catalogs.de
+
+export function questionsIn(language: Language): readonly Question[] {
+  return catalogs[language]
+}
+
+const byId: Record<Language, Map<string, Question>> = {
+  de: new Map(catalogs.de.map((question) => [question.id, question])),
+  en: new Map(catalogs.en.map((question) => [question.id, question])),
+}
+
+export function questionById(id: string | null | undefined, language: Language = 'de'): Question | undefined {
   if (!id) return undefined
-  return byId.get(id)
+  return byId[language].get(id)
 }
 
 export function questionsFor(difficulty: Difficulty): Question[] {
   return questions.filter((question) => question.difficulty === difficulty)
 }
 
-export function assertCatalogShape(list: readonly Question[]): void {
+export function assertCatalogShape(list: readonly Question[], language: Language): void {
+  const { start, end } = WORDING[language]
   if (list.length !== 150) {
     throw new Error(`Expected 150 questions, found ${list.length}.`)
   }
@@ -65,10 +85,11 @@ export function assertCatalogShape(list: readonly Question[]): void {
     ids.add(question.id)
     if (texts.has(question.text)) throw new Error(`Duplicate question: ${question.text}`)
     texts.add(question.text)
-    if (!question.text.startsWith('Wie viele ') || !question.text.endsWith(' kannst du nennen?')) {
+    if (!question.text.startsWith(start) || !question.text.endsWith(end)) {
       throw new Error(`Unexpected wording: ${question.text}`)
     }
   }
 }
 
-assertCatalogShape(questions)
+assertCatalogShape(catalogs.de, 'de')
+assertCatalogShape(catalogs.en, 'en')

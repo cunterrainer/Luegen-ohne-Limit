@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { OptionGroup } from '../components/OptionGroup'
 import type { ResolvedTheme, ThemePreference } from '../domain/types'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { palette } from './palette'
 import { readThemePreference, resolveTheme, writeThemePreference } from './theme'
 
@@ -54,40 +56,19 @@ export function useTheme(): ThemeContextValue {
   return value
 }
 
-const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; hint: string }> = [
-  { value: 'system', label: 'Automatisch', hint: 'Wie die Einstellung am Handy' },
-  { value: 'light', label: 'Hell', hint: 'Helles Papier' },
-  { value: 'dark', label: 'Dunkel', hint: 'Dunkles Grau' },
-]
+const THEME_VALUES: readonly ThemePreference[] = ['system', 'light', 'dark']
 
 export function ThemeSelector() {
+  const { t } = useLanguage()
   const { preference, resolved, setPreference } = useTheme()
-  const resolvedLabel = resolved === 'dark' ? 'Dunkel' : 'Hell'
 
   return (
-    <fieldset className="grid gap-3">
-      <legend className="font-display text-3xl leading-none">Darstellung</legend>
-      <p className="text-sm leading-relaxed text-muted">
-        {preference === 'system' ? `Gerade ist es ${resolvedLabel}.` : 'Deine Wahl bleibt auf diesem Gerät gespeichert.'}
-      </p>
-      <div role="radiogroup" aria-label="Darstellung" className="grid gap-3">
-        {THEME_OPTIONS.map((option) => {
-          const selected = preference === option.value
-          return (
-            <button
-              key={option.value}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => setPreference(option.value)}
-              className={`min-h-14 rounded-2xl border px-4 py-3 text-left ${selected ? 'border-fg bg-surface' : 'border-line bg-transparent'}`}
-            >
-              <span className="block text-lg font-semibold">{option.label}</span>
-              <span className="block text-sm text-muted">{option.hint}</span>
-            </button>
-          )
-        })}
-      </div>
-    </fieldset>
+    <OptionGroup
+      title={t.theme.title}
+      note={preference === 'system' ? t.theme.current(t.theme.options[resolved].label) : t.theme.stored}
+      options={THEME_VALUES.map((value) => ({ value, ...t.theme.options[value] }))}
+      selected={preference}
+      onSelect={setPreference}
+    />
   )
 }

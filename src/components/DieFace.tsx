@@ -1,3 +1,5 @@
+import { useLanguage } from '../i18n/LanguageProvider'
+
 const PIPS: Record<number, readonly number[]> = {
   1: [4],
   2: [0, 8],
@@ -8,12 +10,13 @@ const PIPS: Record<number, readonly number[]> = {
 }
 
 export function DieFace({ face }: { face: number | null }) {
+  const { t } = useLanguage()
   const pips = face == null ? [] : (PIPS[face] ?? [])
   return (
     <div
       className="grid h-28 w-28 shrink-0 grid-cols-3 grid-rows-3 rounded-[1.6rem] border border-line bg-surface p-3 shadow-[0_14px_28px_rgba(32,33,36,0.14)]"
       role="img"
-      aria-label={face == null ? 'Würfel' : `Der Würfel zeigt ${face}`}
+      aria-label={face == null ? t.die : t.dieShows(face)}
     >
       {Array.from({ length: 9 }, (_, index) => (
         <span key={index} className="flex items-center justify-center">

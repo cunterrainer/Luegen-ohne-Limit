@@ -8,6 +8,10 @@ export type Question = {
   difficulty: Difficulty
 }
 
+export const LANGUAGES = ['de', 'en'] as const
+
+export type Language = (typeof LANGUAGES)[number]
+
 export type ThemePreference = 'system' | 'light' | 'dark'
 
 export type ResolvedTheme = 'light' | 'dark'
@@ -33,9 +37,3 @@ export type GameState = {
 }
 
 export const SCHEMA_VERSION = 1
-
-export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  easy: 'Einfach',
-  medium: 'Mittel',
-  hard: 'Schwer',
-}

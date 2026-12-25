@@ -4,7 +4,8 @@ import { DieFace } from '../components/DieFace'
 import { solidButtonClass } from '../components/buttons'
 import { remainingQuestions } from '../domain/deck'
 import { difficultyForFace, rollDie } from '../domain/dice'
-import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type GameState } from '../domain/types'
+import { DIFFICULTIES, type Difficulty, type GameState } from '../domain/types'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { pulse } from '../pwa/haptics'
 import { difficultyCardClass as CARD_CLASS } from '../theme/difficulty'
 
@@ -16,6 +17,7 @@ type DifficultyScreenProps = {
 }
 
 export function DifficultyScreen({ game, onBack, onSettings, onDraw }: DifficultyScreenProps) {
+  const { t } = useLanguage()
   const reduce = useReducedMotion() === true
   const [displayFace, setDisplayFace] = useState<number | null>(null)
   const [result, setResult] = useState<{ face: number; difficulty: Difficulty } | null>(null)
@@ -74,14 +76,14 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
     <div className="flex flex-1 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" className="min-h-11 rounded-full px-1 text-base font-semibold" onClick={onBack}>
-          Zur Startseite
+          {t.toHome}
         </button>
         <button type="button" className="min-h-11 shrink-0 rounded-full border border-line px-4 text-sm font-semibold" onClick={onSettings}>
-          Einstellungen
+          {t.settings}
         </button>
       </div>
-      <h1 className="mt-5 font-display text-4xl leading-none">Stufe wählen</h1>
-      <p className="mt-3 text-base leading-relaxed text-muted">Würfle mit einem echten Würfel und tippe die Stufe an, oder wähle direkt.</p>
+      <h1 className="mt-5 font-display text-4xl leading-none">{t.chooseLevel}</h1>
+      <p className="mt-3 text-base leading-relaxed text-muted">{t.chooseLevelHint}</p>
       <div className="mt-5 grid gap-3">
         {DIFFICULTIES.map((difficulty) => {
           const remaining = remainingQuestions(game, difficulty).length
@@ -93,10 +95,10 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
               className={`min-h-20 rounded-3xl px-5 py-4 text-left ${CARD_CLASS[difficulty]}`}
               onClick={() => choose(difficulty)}
             >
-              <span className="block font-display text-3xl leading-none">{DIFFICULTY_LABEL[difficulty]}</span>
+              <span className="block font-display text-3xl leading-none">{t.difficulty[difficulty]}</span>
               <span className="mt-2 block text-sm font-semibold">
-                {remaining} {remaining === 1 ? 'Karte' : 'Karten'} übrig
-                {rolled ? ' · gewürfelt' : ''}
+                {t.cardsLeft(remaining)}
+                {rolled ? ` · ${t.rolled}` : ''}
               </span>
             </button>
           )
@@ -108,19 +110,19 @@ export function DifficultyScreen({ game, onBack, onSettings, onDraw }: Difficult
             <DieFace face={displayFace} />
           </motion.div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Am Handy</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-muted uppercase">{t.onThePhone}</p>
             <p className="mt-1 font-display text-3xl leading-none" aria-live="polite">
-              {result ? `${result.face} · ${DIFFICULTY_LABEL[result.difficulty]}` : rolling ? '…' : 'Würfel'}
+              {result ? `${result.face} · ${t.difficulty[result.difficulty]}` : rolling ? '…' : t.die}
             </p>
           </div>
         </div>
         <div className="mt-4 grid gap-3">
           <button type="button" className={solidButtonClass} onClick={roll} disabled={rolling}>
-            {rolling ? 'Der Würfel rollt …' : 'Würfeln'}
+            {rolling ? t.rolling : t.roll}
           </button>
           {result ? (
             <button type="button" className={`min-h-14 rounded-2xl px-4 text-lg font-semibold ${CARD_CLASS[result.difficulty]}`} onClick={() => choose(result.difficulty)}>
-              Karte ziehen
+              {t.drawCard}
             </button>
           ) : null}
         </div>
