@@ -53,6 +53,7 @@ export function assertCatalogShape(list: readonly Question[]): void {
     throw new Error(`Expected 150 questions, found ${list.length}.`)
   }
   const ids = new Set<string>()
+  const texts = new Set<string>()
   for (const difficulty of DIFFICULTIES) {
     const group = list.filter((question) => question.difficulty === difficulty)
     if (group.length !== 50) {
@@ -62,7 +63,9 @@ export function assertCatalogShape(list: readonly Question[]): void {
   for (const question of list) {
     if (ids.has(question.id)) throw new Error(`Duplicate id ${question.id}`)
     ids.add(question.id)
-    if (!question.text.startsWith('Wie viele ') || !question.text.endsWith('?')) {
+    if (texts.has(question.text)) throw new Error(`Duplicate question: ${question.text}`)
+    texts.add(question.text)
+    if (!question.text.startsWith('Wie viele ') || !question.text.endsWith(' kannst du nennen?')) {
       throw new Error(`Unexpected wording: ${question.text}`)
     }
   }

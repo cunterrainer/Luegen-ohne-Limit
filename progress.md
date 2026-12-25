@@ -8,7 +8,7 @@ Last verified milestone: tests, typecheck, lint, and production build passed. A 
 Findings:
 
 - The approved deck is `src/data/catalog.de.txt`: 150 ids, 50 per difficulty.
-- `medium-33` and `hard-05` use the same Game of Thrones sentence. Both were kept.
+- Every question text is unique and follows “Wie viele … kannst du nennen?”. The catalog check enforces both.
 - Node 24.24.0 is pinned in `mise.toml` and installed by mise outside this folder. npm packages are in `node_modules`.
 - Dev and preview bind to `127.0.0.1`.
 
