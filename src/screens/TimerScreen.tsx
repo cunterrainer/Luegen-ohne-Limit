@@ -170,7 +170,7 @@ export function TimerScreen({
       <div className="mt-auto grid gap-3 pt-6">
         {running || paused || finished ? (
           <button type="button" className={solidButtonClass} onClick={onContinue}>
-            Runde beenden
+            Weiter
           </button>
         ) : null}
         {idle ? (
