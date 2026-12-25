@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { solidButtonClass } from '../components/buttons'
+import { quietButtonClass, solidButtonClass } from '../components/buttons'
 import { DIFFICULTY_LABEL, type Difficulty, type Question } from '../domain/types'
 import { enterMotion } from '../theme/motion'
 
@@ -15,9 +15,10 @@ type QuestionScreenProps = {
   onChallenge: () => void
   onDifficulty: () => void
   onHome: () => void
+  onNext: () => void
 }
 
-export function QuestionScreen({ question, remaining, onChallenge, onDifficulty, onHome }: QuestionScreenProps) {
+export function QuestionScreen({ question, remaining, onChallenge, onDifficulty, onHome, onNext }: QuestionScreenProps) {
   const motionProps = enterMotion(useReducedMotion())
 
   return (
@@ -45,6 +46,9 @@ export function QuestionScreen({ question, remaining, onChallenge, onDifficulty,
       <div className="mt-auto grid gap-3 pt-5">
         <button type="button" className={solidButtonClass} onClick={onChallenge}>
           Zur Herausforderung
+        </button>
+        <button type="button" className={quietButtonClass} onClick={onNext}>
+          Nächste Karte
         </button>
       </div>
     </div>

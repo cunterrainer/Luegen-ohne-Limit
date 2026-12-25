@@ -97,7 +97,7 @@ export function TimerScreen({
       {idle ? (
         <div className="mt-6 grid grid-cols-2 gap-3" role="group" aria-label="Zeit wählen">
           <DurationButton selected={shortSelected} label="1 bis 14" detail="60 Sekunden" onClick={() => onAnswerCount(SHORT_COUNT)} />
-          <DurationButton selected={longSelected} label="15 oder mehr" detail="120 Sekunden" onClick={() => onAnswerCount(LONG_COUNT)} />
+          <DurationButton selected={longSelected} label="15+" detail="120 Sekunden" onClick={() => onAnswerCount(LONG_COUNT)} />
         </div>
       ) : null}
 

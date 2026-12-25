@@ -109,6 +109,7 @@ export function App() {
           onChallenge={() => setScreen('timer')}
           onDifficulty={() => setScreen('difficulty')}
           onHome={() => setScreen('home')}
+          onNext={() => drawDifficulty(question.difficulty)}
         />
       ) : null}
 
