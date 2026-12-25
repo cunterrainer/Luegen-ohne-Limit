@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { quietButtonClass, solidButtonClass } from '../components/buttons'
 import { DIFFICULTY_LABEL, type Question, type TimerState } from '../domain/types'
@@ -33,6 +34,7 @@ export function TimerScreen({
 }: TimerScreenProps) {
   const [tick, setTick] = useState(0)
   const [namedCount, setNamedCount] = useState(0)
+  const reduce = useReducedMotion() === true
   const seenSecond = useRef<number | null>(null)
   const finishedCued = useRef(false)
   const running = timer.status === 'running'
@@ -126,20 +128,33 @@ export function TimerScreen({
 
       {showCounter ? (
         <div className="mt-4 grid gap-2">
-          <button
+          <motion.button
             type="button"
             disabled={!canCount}
-            aria-label={`Antwort zählen, aktuell ${namedCount}`}
+            aria-label={`Antworten, aktuell ${namedCount}`}
+            whileTap={reduce ? undefined : { scale: 0.96 }}
             onClick={() => {
               pulse(12)
               setNamedCount((count) => count + 1)
             }}
-            className="min-h-24 rounded-3xl border border-line bg-surface px-5 py-3 text-left disabled:opacity-70"
+            className="flex min-h-24 items-center justify-between gap-3 rounded-3xl bg-fg px-5 py-3 text-left text-bg shadow-[0_10px_24px_rgba(32,33,36,0.18)] disabled:opacity-60"
           >
-            <span className="block text-sm font-semibold tracking-[0.14em] text-muted uppercase">Antwort zählen</span>
-            <span className="mt-1 block font-display text-5xl leading-none tabular-nums">{namedCount}</span>
-          </button>
-          <p className="text-sm leading-relaxed text-muted">Freiwillig, ohne Wertung.</p>
+            <span>
+              <span className="block text-sm font-semibold tracking-[0.14em] uppercase">Antworten</span>
+              <motion.span
+                key={namedCount}
+                initial={reduce || namedCount === 0 ? false : { scale: 1.4 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.2 }}
+                className="mt-1 block font-display text-5xl leading-none tabular-nums"
+              >
+                {namedCount}
+              </motion.span>
+            </span>
+            <span aria-hidden="true" className="font-display text-4xl leading-none">
+              +1
+            </span>
+          </motion.button>
           {namedCount > 0 && canCount ? (
             <button
               type="button"

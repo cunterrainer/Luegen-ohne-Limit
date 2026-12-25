@@ -38,7 +38,7 @@ describe('TimerScreen', () => {
   it('counts named answers with the optional button', () => {
     const timer = startTimer(configureAnswerCount(emptyTimer(), 1), Date.now())
     render(<TimerScreen {...props({ timer })} />)
-    const counter = screen.getByRole('button', { name: /Antwort zählen/ })
+    const counter = screen.getByRole('button', { name: /Antworten/ })
     fireEvent.click(counter)
     fireEvent.click(counter)
     expect(screen.getByRole('button', { name: /aktuell 2/ })).toBeTruthy()
@@ -47,10 +47,10 @@ describe('TimerScreen', () => {
   it('hides the counter before the start and resets it afterwards', () => {
     const runningTimer = startTimer(configureAnswerCount(emptyTimer(), 1), Date.now())
     const { rerender } = render(<TimerScreen {...props({ timer: runningTimer })} />)
-    fireEvent.click(screen.getByRole('button', { name: /Antwort zählen/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Antworten/ }))
 
     rerender(<TimerScreen {...props({ timer: emptyTimer() })} />)
-    expect(screen.queryByRole('button', { name: /Antwort zählen/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Antworten/ })).toBeNull()
 
     rerender(<TimerScreen {...props({ timer: startTimer(configureAnswerCount(emptyTimer(), 1), Date.now()) })} />)
     expect(screen.getByRole('button', { name: /aktuell 0/ })).toBeTruthy()
@@ -59,7 +59,7 @@ describe('TimerScreen', () => {
   it('keeps the count visible but stops counting when the time is up', () => {
     const runningTimer = startTimer(configureAnswerCount(emptyTimer(), 1), Date.now())
     const { rerender } = render(<TimerScreen {...props({ timer: runningTimer })} />)
-    fireEvent.click(screen.getByRole('button', { name: /Antwort zählen/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Antworten/ }))
 
     rerender(<TimerScreen {...props({ timer: { ...runningTimer, status: 'finished', remainingMs: 0, deadlineAt: null } })} />)
     const counter = screen.getByRole('button', { name: /aktuell 1/ })
