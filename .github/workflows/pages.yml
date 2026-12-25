@@ -1,13 +1,15 @@
-# Manual only. This does not run on push and does not publish anything by itself.
+# Deploys the app to GitHub Pages on every push to main.
 name: GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       base:
         description: Vite base path. Use / for a user site, or /repo-name/ for a project site.
-        required: true
-        default: /
+        required: false
+        default: /Luegen-ohne-Limit/
 
 permissions:
   contents: read
@@ -37,7 +39,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_BASE: ${{ inputs.base }}
+          VITE_BASE: ${{ inputs.base || '/Luegen-ohne-Limit/' }}
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact

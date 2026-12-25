@@ -47,13 +47,7 @@ Offline use starts after that first successful load. The app cannot cold-start o
 
 Nothing in this repo is published. The dev server is local.
 
-GitHub Pages is optional and is not enabled here. `npm run build` writes `dist`. For a project site such as `https://USER.github.io/REPO/`, build with the subpath:
-
-```bash
-VITE_BASE=/REPO/ mise exec -- npm run build
-```
-
-Leave `VITE_BASE` unset for a user site or a local preview. `.github/workflows/pages.yml` only runs when someone starts it by hand (`workflow_dispatch`) and passes that base path. It does not run on push.
+Every push to `main` deploys the app to https://cunterrainer.github.io/Luegen-ohne-Limit/ via `.github/workflows/pages.yml`, built with `VITE_BASE=/Luegen-ohne-Limit/`. `npm run build` writes `dist` for a local preview; leave `VITE_BASE` unset there. The workflow can also be started by hand with a custom base path.
 
 ## Not verified here
 

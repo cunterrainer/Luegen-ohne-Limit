@@ -6,6 +6,6 @@ The app is one shared phone. It has no players, accounts, scores, or network API
 
 Dev and preview servers stay on `127.0.0.1`. Do not bind `0.0.0.0`.
 
-Do not deploy or enable GitHub Pages unless the user asks. `pages.yml` is manual only.
+Every push to `main` deploys the app to GitHub Pages via `.github/workflows/pages.yml`. Do not remove that trigger.
 
 Fonts, icons, and scripts ship with the app. Do not load them from a CDN at runtime.
