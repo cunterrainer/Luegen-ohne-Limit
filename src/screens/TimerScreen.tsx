@@ -127,31 +127,31 @@ export function TimerScreen({
       </div>
 
       {showCounter ? (
-        <div className="mt-4 grid gap-2">
+        <div className="mt-4 flex flex-1 flex-col gap-2">
           <motion.button
             type="button"
             disabled={!canCount}
             aria-label={`Antworten, aktuell ${namedCount}`}
-            whileTap={reduce ? undefined : { scale: 0.96 }}
+            whileTap={reduce ? undefined : { scale: 0.97 }}
             onClick={() => {
               pulse(12)
               setNamedCount((count) => count + 1)
             }}
-            className="flex min-h-24 items-center justify-between gap-3 rounded-3xl bg-fg px-5 py-3 text-left text-bg shadow-[0_10px_24px_rgba(32,33,36,0.18)] disabled:opacity-60"
+            className="flex min-h-44 flex-1 items-center justify-between gap-3 rounded-[2rem] bg-fg px-6 py-4 text-left text-bg shadow-[0_12px_28px_rgba(32,33,36,0.2)] disabled:opacity-60"
           >
             <span>
-              <span className="block text-sm font-semibold tracking-[0.14em] uppercase">Antworten</span>
+              <span className="block text-base font-semibold tracking-[0.14em] uppercase">Antworten</span>
               <motion.span
                 key={namedCount}
                 initial={reduce || namedCount === 0 ? false : { scale: 1.4 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.2 }}
-                className="mt-1 block font-display text-5xl leading-none tabular-nums"
+                className="mt-1 block font-display text-7xl leading-none tabular-nums"
               >
                 {namedCount}
               </motion.span>
             </span>
-            <span aria-hidden="true" className="font-display text-4xl leading-none">
+            <span aria-hidden="true" className="font-display text-6xl leading-none">
               +1
             </span>
           </motion.button>
