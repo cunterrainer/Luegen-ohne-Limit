@@ -1,4 +1,4 @@
-import { fullGuide, GUIDE_SOURCE } from '../content/help'
+import { fullGuide } from '../content/help'
 
 export function InstructionsScreen({ onBack }: { onBack: () => void }) {
   return (
@@ -19,13 +19,6 @@ export function InstructionsScreen({ onBack }: { onBack: () => void }) {
           </section>
         ))}
       </div>
-      <p className="mt-8 text-sm leading-relaxed text-muted">
-        Ablauf und Punkte nach der{' '}
-        <a className="underline" href={GUIDE_SOURCE} target="_blank" rel="noreferrer">
-          Verlagseite
-        </a>
-        . Der Text hier ist umformuliert. Einfach zählt 1, Mittel 2, Schwer 3. Ziel sind 300 Punkte.
-      </p>
     </div>
   )
 }

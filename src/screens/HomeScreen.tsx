@@ -29,8 +29,7 @@ export function HomeScreen({ canContinue, persistFailed, onNewGame, onContinue, 
         <br />
         Limit
       </h1>
-      <p className="mt-6 max-w-[20rem] text-lg leading-relaxed">Eine Frage. Ein Würfel. Eine Herausforderung. Das iPhone wird einfach weitergegeben.</p>
-      <p className="mt-3 max-w-[20rem] text-base leading-relaxed text-muted">Keine Spieler, keine Punkte. Die Wertung bleibt bei euch am Tisch.</p>
+      <p className="mt-6 max-w-[20rem] text-lg leading-relaxed">Eine Frage. Ein Würfel. Eine Herausforderung.</p>
       {persistFailed ? (
         <p className="mt-4 text-sm leading-relaxed text-hard-ink" role="status">
           Der Spielstand konnte auf diesem Gerät nicht gespeichert werden.
